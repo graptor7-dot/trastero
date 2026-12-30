@@ -1,0 +1,18 @@
+Qué o Quién es Qué o Quién (Q4) — de dónde sale cada cosa
+
+Enlaces: WikiDex, las wikis de Fandom en español y Wikipedia en español.
+Pokémon: imágenes de Pokémon HOME del repositorio de sprites de PokéAPI. Se enlazan, no están copiadas aquí.
+Superhéroes y villanos: superhero-api, de akabab, en GitHub. Se enlazan, no están copiadas aquí.
+Anime y manga: AniList, y también parte de Zelda, Sonic, Final Fantasy y Kingdom Hearts.
+Super Smash Bros.: la web oficial del juego, de Nintendo.
+Amiibo de Mario y Zelda: AmiiboAPI, en GitHub. Se enlazan, no están copiadas aquí.
+Vecinos de Animal Crossing: ACNHAPI, en GitHub. Se enlazan, no están copiadas aquí.
+League of Legends: Data Dragon, de Riot Games.
+Los Simpson: The Simpsons API.
+Parte de Harry Potter: HP-API, en GitHub. Se enlazan, no están copiadas aquí.
+El resto de videojuegos, dibujos animados, cine y series: Wikipedia en inglés.
+Gente famosa, música, deporte, animales, cosas, comida y monumentos: Wikipedia en español y Wikimedia Commons, cada una con la licencia
+que indica su página.
+Letra: Rokkitt, de Vernon Adams y The Rokkitt Project Authors, con licencia SIL Open Font 1.1.
+
+Los personajes y sus imágenes son de sus autores y editoras. Esto es un juego entre amigos, sin ánimo de lucro.

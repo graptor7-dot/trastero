@@ -1,0 +1,434 @@
+; Quién puede salir en cada categoría. Para añadir a alguien, apúntalo aquí y ejecuta: node datos/traer.js
+; Después, node datos/recortar.js quita los fondos blancos y encoge las fotos.
+;
+; == id | Nombre de la categoría | grupo de la portada en el que sale
+; + categoría/id; categoría:Obra       gente que ya está en otra categoría: se comparte, no se repite
+; * lol   o   * vecinos                 todos los campeones de LoL o todos los vecinos de Animal Crossing, de una vez
+; @ wiki | Obra | fuente de las imágenes
+; Nombre                     si la página de la wiki se llama igual
+; Nombre = Página            si se llama de otra forma
+; Nombre = Página ~ imagen   si además la imagen se busca con otro nombre, o en otra fuente (~ en:Kratos (God of War))
+;
+; La wiki es el subdominio de Fandom, siempre en su edición en español, o «wikipedia». De ahí sale el enlace.
+; Fuentes de imagen: wiki (la propia Wikipedia en español), en (Wikipedia en inglés, por título), anilist (por
+; nombre, dentro de esa obra, o por número: #3168), heroes (superhero-api, por nombre), smash (la web de Smash Bros., por archivo),
+; amiibo (AmiiboAPI, por nombre), simpsons (The Simpsons API, por número) y hp (HP-API, por archivo). También vale poner a mano un archivo
+; en web/img/<categoría>/<id>.webp, .png o .jpg. Los Pokémon no van aquí: salen todos solos.
+
+== videojuegos | Videojuegos | Videojuegos
+@ mario | Super Mario | en
+Mario; Luigi ~ anilist:Luigi; Princesa Peach = Peach ~ Princess Peach; Bowser; Yoshi; Toad ~ Toad (Mario); Wario; Waluigi; Estela ~ Rosalina (Mario); Princesa Daisy = Daisy ~ Princess Daisy
+@ donkeykong | Donkey Kong | en
+Donkey Kong ~ Donkey Kong (character); Diddy Kong; King K. Rool
+@ zelda | The Legend of Zelda | en
+Link ~ Link (The Legend of Zelda); Princesa Zelda ~ Princess Zelda; Ganondorf ~ Ganon; Midna
+@ metroid | Metroid | en
+Samus Aran; Ridley ~ Ridley (Metroid)
+@ kirby | Kirby | en
+Kirby ~ Kirby (character); Meta Knight; Rey Dedede ~ King Dedede
+@ sonic | Sonic | en
+Sonic = Sonic the Hedgehog ~ Sonic the Hedgehog (character); Tails = Miles "Tails" Prower ~ Tails (Sonic the Hedgehog); Knuckles = Knuckles the Echidna ~ Knuckles the Echidna; Amy Rose ~ anilist:Amy Rose; Shadow = Shadow the Hedgehog ~ Shadow the Hedgehog; Dr. Eggman = Doctor Eggman
+@ megaman | Mega Man | en
+Mega Man ~ Mega Man (character); Zero ~ Zero (Mega Man)
+@ starfox | Star Fox | en
+Fox McCloud
+@ animalcrossing | Animal Crossing | en
+Tom Nook; Canela ~ Isabelle (Animal Crossing)
+@ crash | Crash Bandicoot | en
+Crash Bandicoot ~ Crash Bandicoot (character); Dr. Neo Cortex ~ Doctor Neo Cortex
+@ spyro | Spyro | en
+Spyro ~ Spyro (character)
+@ pacman | Pac-Man | en
+Pac-Man ~ Pac-Man (character)
+@ metalgear | Metal Gear | en
+Solid Snake; Big Boss ~ Big Boss (Metal Gear); Raiden ~ Raiden (Metal Gear); Revolver Ocelot
+@ residentevil | Resident Evil | en
+Leon S. Kennedy; Chris Redfield; Jill Valentine; Claire Redfield; Albert Wesker; Ada Wong; Alcina Dimitrescu ~ Lady Dimitrescu; Nemesis ~ Nemesis (Resident Evil)
+@ finalfantasy | Final Fantasy | en
+Cloud Strife; Sefirot ~ Sephiroth (Final Fantasy); Tifa Lockhart; Aeris Gainsborough = Aerith Gainsborough; Yuna ~ Yuna (Final Fantasy); Tidus; Squall Leonhart; Lightning ~ Lightning (Final Fantasy); Chocobo
+@ kingdomhearts | Kingdom Hearts | en
+Sora ~ Sora (Kingdom Hearts); Riku ~ Riku (Kingdom Hearts); Kairi ~ Kairi (Kingdom Hearts)
+@ streetfighter | Street Fighter | en
+Ryu ~ Ryu (Street Fighter); Ken Masters; Chun-Li; Guile ~ Guile (Street Fighter); Blanka; M. Bison ~ M. Bison; Cammy
+@ mortalkombat | Mortal Kombat | en
+Scorpion ~ Scorpion (Mortal Kombat); Sub-Zero ~ Sub-Zero (Mortal Kombat); Liu Kang; Johnny Cage; Kitana; Lord Raiden = Raiden ~ Raiden (Mortal Kombat)
+@ tekken | Tekken | en
+Heihachi Mishima; Jin Kazama; Nina Williams
+@ devilmaycry | Devil May Cry | en
+Dante ~ Dante (Devil May Cry); Vergil ~ Vergil (Devil May Cry)
+@ castlevania | Castlevania | en
+Alucard ~ Alucard (Castlevania); Simon Belmont
+@ silenthill | Silent Hill | en
+Pyramid Head
+@ godofwar | God of War | en
+Kratos ~ Kratos (God of War)
+@ halo | Halo | en
+Jefe Maestro = John-117 ~ Master Chief (Halo); Cortana ~ Cortana (Halo)
+@ tombraider | Tomb Raider | en
+Lara Croft
+@ uncharted | Uncharted | en
+Nathan Drake ~ Nathan Drake (Uncharted)
+@ thelastofus | The Last of Us | en
+Joel = Joel Miller ~ Joel (The Last of Us); Ellie = Ellie Williams ~ Ellie (The Last of Us)
+@ witcher | The Witcher | en
+Geralt de Rivia ~ Geralt of Rivia; Ciri
+@ assassinscreed | Assassin's Creed | en
+Ezio Auditore = Ezio Auditore da Firenze
+@ reddead | Red Dead Redemption | en
+Arthur Morgan ~ Arthur Morgan (Red Dead); John Marston ~ John Marston (Red Dead)
+@ gta | Grand Theft Auto | en
+Carl «CJ» Johnson = Carl Johnson ~ Carl Johnson (Grand Theft Auto); Trevor Philips; Tommy Vercetti; Niko Bellic
+@ cyberpunk | Cyberpunk 2077 | en
+Johnny Silverhand
+@ halflife | Half-Life y Portal | en
+Gordon Freeman; Alyx Vance; GLaDOS
+@ bioshock | BioShock | en
+Big Daddy ~ Big Daddy (BioShock)
+@ doom | Doom | en
+Doom Slayer = Doomguy
+@ hitman | Hitman | en
+Agente 47 ~ Agent 47
+@ leagueoflegends | League of Legends | en
+Jinx ~ Jinx (League of Legends); Vi ~ Vi (League of Legends)
+@ overwatch | Overwatch | en
+Tracer ~ Tracer (Overwatch); Genji ~ Genji (Overwatch); D.Va; Widowmaker ~ Widowmaker (Overwatch)
+@ minecraft | Minecraft | en
+Creeper ~ Creeper (Minecraft); Steve ~ Steve (Minecraft)
+@ undertale | Undertale | en
+Sans ~ Sans (Undertale); Papyrus ~ Papyrus (Undertale); Toriel
+@ hollowknight | Hollow Knight | en
+El Caballero = Caballero ~ Knight (Hollow Knight); Hornet ~ Hornet (Hollow Knight)
+@ aceattorney | Ace Attorney | en
+Phoenix Wright; Miles Edgeworth
+@ danganronpa | Danganronpa | en
+Monokuma
+@ eldenring | Elden Ring | en
+Malenia = Malenia, la Espada de Miquella ~ Malenia, Blade of Miquella; Ranni = Ranni, la Bruja ~ Ranni the Witch
+@ masseffect | Mass Effect | en
+Comandante Shepard = Shepard ~ Commander Shepard; Garrus Vakarian
+@ fallout | Fallout | en
+Vault Boy
+
+== anime | Anime y manga | Anime
+@ dragonball | Dragon Ball | anilist
+Son Goku ~ Gokuu Son; Vegeta; Son Gohan ~ Gohan Son; Piccolo; Bulma; Krilin ~ Krillin; Maestro Roshi = Ermitaño Tortuga ~ Muten Roushi; Freezer ~ Frieza; Célula = Cell ~ Cell; Majin Boo = Boo Bueno ~ Majin Buu; Trunks; Androide 18 = Androide Número 18 ~ Android 18; Beerus; Mr. Satan ~ Hercule
+@ naruto | Naruto | anilist
+Naruto Uzumaki; Sasuke Uchiha; Sakura Haruno; Kakashi Hatake; Itachi Uchiha; Hinata Hyūga ~ Hinata Hyuuga; Gaara; Rock Lee; Jiraiya; Tsunade; Orochimaru; Madara Uchiha
+@ onepiece | One Piece | anilist
+Monkey D. Luffy ~ Luffy Monkey; Roronoa Zoro ~ Zoro Roronoa; Nami; Usopp; Sanji; Tony Tony Chopper; Nico Robin ~ Robin Nico; Franky; Brook; Shanks; Portgas D. Ace ~ Ace Portgas; Trafalgar Law = Trafalgar D. Water Law ~ Law Trafalgar; Boa Hancock ~ Hancock Boa; Buggy
+@ bleach | Bleach | anilist
+Ichigo Kurosaki; Rukia Kuchiki; Sōsuke Aizen ~ Sousuke Aizen; Kenpachi Zaraki
+@ deathnote | Death Note | anilist
+Light Yagami; L = L Lawliet ~ L Lawliet; Ryuk; Misa Amane
+@ shingeki-no-kyojin | Ataque a los titanes | anilist:Shingeki no Kyojin
+Eren Jaeger ~ Eren Yeager; Mikasa Ackerman; Armin Arlert; Levi Ackerman ~ Levi
+@ kimetsu-no-yaiba | Kimetsu no Yaiba | anilist
+Tanjirō Kamado ~ Tanjirou Kamado; Nezuko Kamado; Zenitsu Agatsuma; Inosuke Hashibira; Kyōjurō Rengoku = Kyojuro Rengoku ~ Kyoujurou Rengoku; Muzan Kibutsuji
+@ jujutsu-kaisen | Jujutsu Kaisen | anilist
+Yūji Itadori = Yuji Itadori ~ Yuuji Itadori; Satoru Gojō = Satoru Gojo ~ Satoru Gojou; Megumi Fushiguro; Nobara Kugisaki; Sukuna ~ Sukuna Ryoumen
+@ myheroacademia | My Hero Academia | anilist:Boku no Hero Academia
+Izuku Midoriya; Katsuki Bakugō = Katsuki Bakugo ~ Katsuki Bakugou; All Might ~ Toshinori Yagi; Ochaco Uraraka ~ Ochako Uraraka; Shōto Todoroki ~ Shouto Todoroki
+@ onepunchman | One-Punch Man | anilist:One Punch Man
+Saitama; Genos
+@ hunterxhunter | Hunter × Hunter | anilist:Hunter x Hunter
+Gon Freecss; Killua Zoldyck; Kurapika; Hisoka = Hisoka Morow ~ Hisoka Morow
+@ evangelion | Evangelion | anilist
+Shinji Ikari; Rei Ayanami; Asuka = Asuka Langley Soryu ~ Asuka Langley Souryuu
+@ saintseiya | Los Caballeros del Zodiaco | anilist:Saint Seiya
+Seiya = Seiya de Pegaso ~ Pegasus Seiya; Shiryū = Shiryu de Dragón ~ Shiryu; Ikki = Ikki de Fénix ~ Phoenix Ikki; Saori Kido
+@ fma | Fullmetal Alchemist | anilist:Hagane no Renkinjutsushi
+Edward Elric; Alphonse Elric; Roy Mustang
+@ sailormoon | Sailor Moon | anilist:Sailor Moon
+Usagi Tsukino; Tuxedo Mask = Mamoru Chiba ~ Mamoru Chiba; Luna
+@ jojo | JoJo's Bizarre Adventure | anilist:JoJo no Kimyou na Bouken
+Jotaro Kujo ~ Joutarou Kuujou; Dio Brando; Joseph Joestar; Giorno Giovanna
+@ chainsaw-man | Chainsaw Man | anilist
+Denji; Power; Makima; Pochita
+@ spy-x-family | Spy × Family | anilist:SPY x FAMILY
+Anya Forger; Loid Forger; Yor Forger
+@ inuyasha | Inuyasha | anilist
+Inuyasha; Kagome Higurashi; Sesshōmaru ~ Sesshoumaru
+@ haikyuu | Haikyū!! | anilist:Haikyuu
+Shōyō Hinata ~ Shouyou Hinata; Tobio Kageyama
+@ tokyoghoul | Tokyo Ghoul | anilist
+Ken Kaneki
+@ swordartonline | Sword Art Online | anilist
+Kirito = Kirigaya Kazuto ~ Kazuto Kirigaya; Asuna = Yuuki Asuna ~ Asuna Yuuki
+@ doraemon | Doraemon | anilist
+Doraemon; Nobita = Nobita Nobi ~ Nobita Nobi
+@ shinchan | Shin-chan | anilist:Crayon Shin-chan
+Shin-chan = Shinnosuke Nohara ~ Shinnosuke Nohara
+@ digimon | Digimon | anilist
+Agumon; Gabumon
+@ yugioh | Yu-Gi-Oh! | anilist:Yu☆Gi☆Oh
+Yugi Muto ~ Yuugi Mutou; Seto Kaiba
+@ codegeass | Code Geass | anilist
+Lelouch = Lelouch Lamperouge ~ Lelouch Lamperouge
+@ ranma | Ranma ½ | anilist:Ranma
+Ranma Saotome; Akane Tendo ~ Akane Tendou
+@ berserk | Berserk | anilist
+Guts; Griffith
+@ frieren | Frieren | anilist
+Frieren
+@ rezero | Re:Zero | anilist:Re:Zero
+Rem; Subaru Natsuki = Natsuki Subaru ~ Subaru Natsuki
+@ fairytail | Fairy Tail | anilist
+Natsu Dragneel; Erza Scarlet; Happy
+@ nanatsu-no-taizai | Los siete pecados capitales | anilist:Nanatsu no Taizai
+Meliodas
+
+== animacion | Dibujos animados | Dibujos y cine
+@ simpsons | Los Simpson | en
+Homer Simpson; Marge Simpson; Bart Simpson; Lisa Simpson; Maggie Simpson; Ned Flanders; Sr. Burns = Charles Montgomery Burns ~ Mr. Burns; Krusty el Payaso ~ Krusty the Clown; Moe Szyslak; Apu = Apu Nahasapeemapetilon ~ Apu Nahasapeemapetilon; Milhouse = Milhouse Van Houten ~ Milhouse Van Houten
+@ bobesponja | Bob Esponja | en
+Bob Esponja = Bob Esponja Pantalones Cuadrados ~ SpongeBob SquarePants (character); Patricio Estrella ~ Patrick Star; Calamardo Tentáculos ~ Squidward Tentacles; Don Cangrejo ~ Mr. Krabs; Arenita Mejillas ~ Sandy Cheeks; Plankton = Sheldon J. Plankton ~ Plankton and Karen
+@ disney | Disney | en
+Mickey Mouse; Pato Donald ~ Donald Duck; Goofy; Minnie Mouse; Simba; Scar ~ Scar (The Lion King); Ariel ~ Ariel (The Little Mermaid); Úrsula ~ Ursula (The Little Mermaid); Aladdín = Aladdin ~ Aladdin (Disney character); Genio ~ Genie (Disney); Jafar ~ Jafar (Aladdin); Elsa ~ Elsa (Frozen); Olaf ~ Olaf (Frozen); Stitch ~ Stitch (Lilo & Stitch); Mulán = Mulan ~ Mulan (Disney character); Vaiana = Moana ~ Moana (character); Blancanieves ~ Snow White (Disney character); Cenicienta ~ Cinderella (Disney character); Maléfica ~ Maleficent; Peter Pan ~ Peter Pan (Disney character); Campanilla = Tinker Bell ~ Tinker Bell (Disney character); Winnie the Pooh ~ Winnie-the-Pooh; Dumbo; Bella ~ Belle (Disney character); Bestia ~ Beast (Disney character); Rapunzel ~ Rapunzel (Disney character); Cruella de Vil ~ Cruella de Vil; Pocahontas ~ Pocahontas (Disney character); Tiana ~ Tiana (Disney character)
+@ pixar | Pixar | en
+Woody ~ Woody (Toy Story); Buzz Lightyear; Rayo McQueen ~ Lightning McQueen; Nemo ~ Nemo (Finding Nemo); Dory ~ Dory (Finding Nemo); WALL·E ~ WALL-E (character); Mike Wazowski; Merida = Mérida ~ Merida (Brave); Mr. Increíble = Bob Parr ~ Mr. Incredible; Edna Moda ~ Edna Mode
+@ shrek | Shrek | en
+Shrek ~ Shrek (character); Asno = Burro ~ Donkey (Shrek); Fiona ~ Princess Fiona; Gato con Botas ~ Puss in Boots (Shrek)
+@ horadeaventura | Hora de aventuras | en
+Finn ~ Finn the Human; Jake ~ Jake the Dog; Princesa Chicle ~ Princess Bubblegum; Marceline ~ Marceline the Vampire Queen; Rey Hielo = Rey Helado ~ Ice King
+@ gravityfalls | Gravity Falls | en
+Dipper Pines; Mabel Pines
+@ futurama | Futurama | en
+Bender = Bender Doblador Rodríguez ~ Bender (Futurama); Fry = Philip J. Fry ~ Philip J. Fry; Leela = Turanga Leela ~ Leela (Futurama); Zoidberg = John A. Zoidberg ~ Zoidberg; Profesor Farnsworth = Hubert J. Farnsworth ~ Professor Farnsworth
+@ southpark | South Park | en
+Eric Cartman; Kenny McCormick; Kyle Broflovski; Stan Marsh; Butters Stotch
+@ padredefamilia | Padre de familia | en
+Peter Griffin; Stewie Griffin; Brian Griffin; Lois Griffin; Glenn Quagmire
+@ rickandmorty | Rick y Morty | en
+Rick Sanchez = Rick Sánchez ~ Rick Sanchez (Rick and Morty); Morty Smith
+@ avatar | Avatar: la leyenda de Aang | en
+Aang; Katara ~ Katara (Avatar: The Last Airbender); Zuko; Toph = Toph Beifong ~ Toph Beifong; Korra
+@ looneytunes | Looney Tunes | en
+Bugs Bunny; Pato Lucas ~ Daffy Duck; Piolín ~ Tweety; Silvestre ~ Sylvester the Cat; Coyote = Wile E. Coyote ~ Wile E. Coyote and the Road Runner; Porky = Porky Pig ~ Porky Pig; Taz = Demonio de Tasmania ~ Tasmanian Devil (Looney Tunes); Speedy González = Speedy Gonzales ~ Speedy Gonzales; Elmer Gruñón ~ Elmer Fudd; Marvin el Marciano ~ Marvin the Martian
+@ scoobydoo | Scooby-Doo | en
+Scooby-Doo ~ Scooby-Doo (character); Shaggy Rogers; Velma Dinkley; Fred Jones ~ Fred Jones (Scooby-Doo); Daphne Blake
+@ phineasyferb | Phineas y Ferb | en
+Phineas Flynn; Ferb Fletcher; Perry el Ornitorrinco ~ Perry the Platypus; Dr. Doofenshmirtz = Heinz Doofenshmirtz ~ Dr. Heinz Doofenshmirtz
+@ steven-universe | Steven Universe | en
+Steven Universe ~ Steven Universe (character); Garnet ~ Garnet (Steven Universe)
+@ asterix | Astérix | en
+Astérix ~ Asterix (character); Obélix ~ Obelix
+@ tintin | Tintín | en
+Tintín ~ Tintin (character); Capitán Haddock = Archibald Haddock ~ Captain Haddock
+@ wikipedia | Dibujos animados | en
+Garfield = Garfield (personaje) ~ Garfield (character); Snoopy; Popeye; Betty Boop; Pantera Rosa = La Pantera Rosa (personaje) ~ Pink Panther (character); Pedro Picapiedra ~ Fred Flintstone; Oso Yogui = El oso Yogui ~ Yogi Bear; Pájaro Loco = El Pájaro Loco ~ Woody Woodpecker; Peppa Pig ~ Peppa Pig (character)
+
+== superheroes | Superhéroes y villanos | Superhéroes
+@ marvel | Marvel | heroes
+Spider-Man = Peter Parker (Tierra-616); Iron Man = Anthony Stark (Tierra-616); Capitán América = Steven Rogers (Tierra-616) ~ Captain America; Thor = Thor Odinson (Tierra-616); Hulk = Bruce Banner (Tierra-616); Viuda Negra ~ Black Widow; Ojo de Halcón = Clinton Barton (Tierra-616) ~ Hawkeye; Lobezno = James Howlett (Tierra-616) ~ Wolverine; Deadpool = Wade Wilson (Tierra-616); Thanos = Thanos (Tierra-616); Loki = Loki Laufeyson (Tierra-616); Doctor Strange = Stephen Strange (Tierra-616); Pantera Negra = T'Challa (Tierra-616) ~ Black Panther; Capitana Marvel = Carol Danvers (Tierra-616) ~ 157-captain-marvel; Bruja Escarlata = Wanda Maximoff (Tierra-616) ~ Scarlet Witch; Visión = Visión (Tierra-616) ~ Vision; Ant-Man = Scott Lang (Tierra-616) ~ Ant-Man II; Groot = Groot (Tierra-616); Rocket Raccoon = Rocket Raccoon (Tierra-616); Star-Lord = Peter Quill (Tierra-616); Gamora = Gamora (Tierra-616); Drax = Arthur Douglas (Tierra-616) ~ Drax the Destroyer; Magneto = Max Eisenhardt (Tierra-616); Profesor X = Charles Xavier (Tierra-616) ~ Professor X; Tormenta = Ororo Munroe (Tierra-616) ~ Storm; Cíclope = Scott Summers (Tierra-616) ~ Cyclops; Jean Grey = Jean Grey (Tierra-616); Mística = Raven Darkhölme (Tierra-616) ~ Mystique; Pícara = Rogue ~ Rogue; Gambito = Remy LeBeau (Tierra-616) ~ Gambit; Bestia = Henry McCoy (Tierra-616) ~ Beast; Rondador Nocturno = Kurt Wagner (Tierra-616) ~ Nightcrawler; Daredevil = Matthew Murdock (Tierra-616); Punisher = Francis Castle (Tierra-616); Venom; Duende Verde = Norman Osborn (Tierra-616) ~ Green Goblin; Doctor Octopus = Otto Octavius (Tierra-616); Doctor Doom = Victor von Doom (Tierra-616); Galactus = Galan (Tierra-616); La Cosa = Benjamin Grimm (Tierra-616) ~ Thing; Mister Fantástico = Reed Richards (Tierra-616) ~ Mister Fantastic; Mujer Invisible = Susan Storm (Tierra-616) ~ Invisible Woman; Antorcha Humana = Jonathan Storm (Tierra-616) ~ Human Torch; Silver Surfer = Norrin Radd (Tierra-616); Motorista Fantasma = Johnathon Blaze (Tierra-616) ~ Ghost Rider; Kingpin = Wilson Fisk (Tierra-616); Cráneo Rojo = Johann Shmidt (Tierra-616) ~ Red Skull; Ultrón = Ultrón (Tierra-616) ~ Ultron; Gata Negra = Felicia Hardy (Tierra-616) ~ Black Cat; Blade = Eric Brooks (Tierra-616); Caballero Luna = Marc Spector (Tierra-616) ~ Moon Knight; Hulka = Jennifer Walters (Tierra-616) ~ She-Hulk; Lagarto = Curtis Connors (Tierra-616) ~ Lizard; Mysterio = Quentin Beck (Tierra-616); Electro = Maxwell Dillon (Tierra-616); Mercurio = Pietro Maximoff (Tierra-616) ~ Quicksilver; Apocalipsis = En Sabah Nur (Tierra-616) ~ Apocalypse
+@ dc | DC | heroes
+Superman; Wonder Woman; Flash ~ 265-flash-ii; Aquaman; Lex Luthor; Supergirl; Shazam ~ 156-captain-marvel; Linterna Verde = Hal Jordan (Nueva Tierra) ~ Hal Jordan; Cyborg = Victor Stone (Tierra 0); Darkseid = Uxas (Nueva Tierra); Green Arrow = Oliver Queen (Nueva Tierra); Canario Negro = Dinah Laurel Lance (Nueva Tierra) ~ Black Canary; Deathstroke = Slade Wilson (Nueva Tierra); Detective Marciano = J'onn J'onzz (Nueva Tierra) ~ Martian Manhunter; Raven = Raven (Tierra 0); Starfire = Koriand'r (Nueva Tierra); Chico Bestia = Garfield Logan (Nueva Tierra) ~ Beast Boy
+@ batman | Batman | heroes
+Batman ~ 70-batman; Robin; Joker; Harley Quinn; Catwoman; Pingüino ~ Penguin; Dos Caras ~ Two-Face; Bane; Hiedra Venenosa ~ Poison Ivy; Enigma ~ Riddler; Espantapájaros ~ Scarecrow; Batgirl; Nightwing; Mr. Freeze ~ Mister Freeze; Alfred Pennyworth; Killer Croc; Ra's al Ghul ~ Ra's Al Ghul
+
+== cine | Cine y series | Dibujos y cine
+@ starwars | Star Wars | en
+Darth Vader = Anakin Skywalker; Luke Skywalker; Leia Organa = Leia Organa Solo ~ Princess Leia; Han Solo; Chewbacca; Yoda; R2-D2; C-3PO; Obi-Wan Kenobi; Emperador Palpatine = Darth Sidious ~ Palpatine; Darth Maul; Boba Fett; Jabba el Hutt = Jabba Desilijic Tiure ~ Jabba the Hutt; Grogu; Din Djarin ~ The Mandalorian (character); Ahsoka Tano; Jar Jar Binks; Padmé Amidala; Rey = Rey Skywalker ~ Rey (Star Wars); Kylo Ren = Ben Solo ~ Kylo Ren; BB-8
+@ harrypotter | Harry Potter | en
+Harry Potter ~ hp:harry.jpg; Hermione Granger; Ron Weasley = Ronald Weasley ~ Ron Weasley; Albus Dumbledore; Severus Snape; Lord Voldemort = Tom Riddle ~ hp:voldemort.jpg; Rubeus Hagrid; Draco Malfoy; Sirius Black; Bellatrix Lestrange; Luna Lovegood; Minerva McGonagall; Dolores Umbridge
+@ wikipedia | El Señor de los Anillos | en
+Gandalf; Aragorn = Aragorn II ~ Aragorn; Gollum; Sauron
+@ hieloyfuego | Juego de tronos | en
+Jon Nieve ~ Jon Snow (character); Daenerys Targaryen; Tyrion Lannister; Cersei Lannister; Arya Stark; Jaime Lannister; Sansa Stark; Eddard Stark ~ Ned Stark
+@ breakingbad | Breaking Bad | en
+Walter White ~ Walter White (Breaking Bad); Jesse Pinkman; Saul Goodman = Jimmy McGill ~ Saul Goodman; Gustavo Fring ~ Gus Fring; Mike Ehrmantraut; Hank Schrader
+@ strangerthings | Stranger Things | en
+Once ~ Eleven (Stranger Things); Mike Wheeler ~ Mike Wheeler (Stranger Things); Dustin Henderson; Jim Hopper ~ Jim Hopper (Stranger Things); Vecna ~ Vecna (Stranger Things); Steve Harrington
+@ indianajones | Indiana Jones | en
+Indiana Jones ~ Indiana Jones (character)
+@ jurassicpark | Parque Jurásico | en
+Ian Malcolm ~ Ian Malcolm (Jurassic Park); Alan Grant ~ Alan Grant (Jurassic Park)
+@ alien | Alien | en
+Ellen Ripley; Xenomorfo ~ Xenomorph
+@ terminator | Terminator | en
+T-800 ~ heroes:T-800; Sarah Connor ~ Sarah Connor (Terminator)
+@ jamesbond | James Bond | en
+James Bond ~ James Bond (literary character)
+@ wednesday | La familia Addams | en
+Miércoles Addams = Wednesday Addams ~ Wednesday Addams; Cosa = Dedos ~ Thing (The Addams Family)
+@ wikipedia | Cine y series | en
+Jack Sparrow; Forrest Gump = Forrest Gump (personaje) ~ Forrest Gump (character); Rocky Balboa; E.T. = E.T., el extraterrestre ~ E.T. the Extra-Terrestrial; Freddy Krueger; Jason Voorhees; Michael Myers ~ Michael Myers (Halloween); Hannibal Lecter; Norman Bates; Vito Corleone; Tony Montana; John Rambo ~ John Rambo; Neo = Neo (Matrix) ~ Neo (The Matrix); Marty McFly; Doc Brown = Emmett Brown ~ Emmett Brown; King Kong; Godzilla; Mary Poppins = Mary Poppins (personaje) ~ Mary Poppins (character); Willy Wonka; Chucky ~ Chucky (Child's Play); Pennywise ~ It (character); Sherlock Holmes; Drácula = Conde Drácula ~ Count Dracula; Monstruo de Frankenstein ~ Frankenstein's monster; Mr. Bean ~ Mr. Bean (character); Sheldon Cooper; Dr. House = Gregory House ~ Gregory House; Dexter Morgan; ALF = ALF (serie de televisión) ~ ALF (character); John Wick = John Wick (personaje) ~ John Wick (character); Katniss Everdeen; Ghostface ~ Ghostface (Scream); Morticia Addams; Edward Cullen; Barney Stinson; Rachel Green; Chandler Bing; Tyler Durden; T-1000 ~ heroes:T-1000; Spock
+
+== famosos | Gente famosa | Mundo real
+@ wikipedia | Personas reales
+Albert Einstein; Isaac Newton; Marie Curie; Charles Darwin; Nikola Tesla; Stephen Hawking; Galileo Galilei; Leonardo da Vinci; Miguel Ángel; Vincent van Gogh; Pablo Picasso; Salvador Dalí; Frida Kahlo; Francisco de Goya; Diego Velázquez; Andy Warhol; Miguel de Cervantes; William Shakespeare; Federico García Lorca; Edgar Allan Poe; Agatha Christie; J. K. Rowling; Stephen King; Julio César; Cleopatra = Cleopatra; Alejandro Magno; Napoleón Bonaparte; Juana de Arco; Cristóbal Colón; Isabel la Católica = Isabel I de Castilla; Enrique VIII = Enrique VIII de Inglaterra; Isabel II del Reino Unido; Winston Churchill; Mahatma Gandhi; Nelson Mandela; Martin Luther King; Abraham Lincoln; Che Guevara; Barack Obama; Neil Armstrong; Wolfgang Amadeus Mozart; Ludwig van Beethoven; Johann Sebastian Bach; Elvis Presley; Michael Jackson; Freddie Mercury; John Lennon; David Bowie; Madonna; Shakira; Taylor Swift; Rosalía = Rosalía (cantante); Bad Bunny; Lady Gaga; Beyoncé; Eminem; Bob Marley; Charles Chaplin; Marilyn Monroe; Audrey Hepburn; Alfred Hitchcock; Steven Spielberg; Quentin Tarantino; Pedro Almodóvar; Penélope Cruz; Antonio Banderas; Leonardo DiCaprio; Brad Pitt; Keanu Reeves; Will Smith; Arnold Schwarzenegger; Bruce Lee; Walt Disney; Steve Jobs; Bill Gates; Hideo Kojima; Shigeru Miyamoto; Lionel Messi; Cristiano Ronaldo; Diego Armando Maradona = Diego Maradona; Pelé; Andrés Iniesta; Rafael Nadal; Fernando Alonso; Pau Gasol; Michael Jordan; Muhammad Ali; Usain Bolt; Alexia Putellas; Sócrates; Aristóteles; Tutankamon = Tutankamón
+
+== animales | Animales | Mundo real
+@ wikipedia | Animales
+León = Panthera leo; Tigre = Panthera tigris; Guepardo = Acinonyx jubatus; Gato = Felis silvestris catus; Perro = Canis familiaris; Lobo = Canis lupus; Zorro común = Vulpes vulpes; Oso polar = Ursus maritimus; Oso panda = Ailuropoda melanoleuca; Panda rojo = Ailurus fulgens; Mapache = Procyon lotor; Elefante africano = Loxodonta africana; Jirafa = Giraffa camelopardalis; Cebra = Equus quagga; Caballo = Equus ferus caballus; Hipopótamo = Hippopotamus amphibius; Rinoceronte blanco = Ceratotherium simum; Camello = Camelus bactrianus; Llama = Lama glama; Vaca = Bos taurus; Cerdo = Sus scrofa domestica; Oveja = Ovis orientalis aries; Cabra = Capra aegagrus hircus; Ciervo = Cervus elaphus; Alce = Alces alces; Conejo = Oryctolagus cuniculus; Ardilla roja = Sciurus vulgaris; Erizo = Erinaceus europaeus; Castor = Castor canadensis; Capibara = Hydrochoerus hydrochaeris; Murciélago = Chiroptera; Canguro rojo = Osphranter rufus; Koala = Phascolarctos cinereus; Ornitorrinco = Ornithorhynchus anatinus; Perezoso = Bradypus variegatus; Gorila = Gorilla; Chimpancé = Pan troglodytes; Orangután = Pongo ~ en:Bornean orangutan; Lémur de cola anillada = Lemur catta; Delfín mular = Tursiops truncatus; Ballena azul = Balaenoptera musculus; Orca = Orcinus orca; Foca = Phoca vitulina; Morsa = Odobenus rosmarus; Nutria = Lutra lutra; Tiburón blanco = Carcharodon carcharias; Pez payaso = Amphiprion ocellaris; Caballito de mar = Hippocampus ~ en:Seahorse; Pulpo = Octopus vulgaris; Medusa = Medusozoa; Estrella de mar = Asteroidea; Cangrejo = Brachyura; Langosta = Homarus gammarus; Pingüino emperador = Aptenodytes forsteri; Águila real = Aquila chrysaetos; Búho real = Bubo bubo; Flamenco = Phoenicopterus roseus; Pavo real = Pavo cristatus; Avestruz = Struthio camelus ~ en:Common ostrich; Tucán = Ramphastos toco; Colibrí = Trochilinae; Loro = Psittacoidea; Paloma = Columba livia; Gallina = Gallus gallus domesticus; Pato = Anas platyrhynchos; Cocodrilo = Crocodylus niloticus; Tortuga verde = Chelonia mydas; Camaleón = Chamaeleonidae; Dragón de Komodo = Varanus komodoensis; Cobra real = Ophiophagus hannah; Rana = Anura; Ajolote = Ambystoma mexicanum; Abeja = Apis mellifera; Mariposa monarca = Danaus plexippus; Mariquita = Coccinellidae; Hormiga = Formicidae; Escorpión = Scorpiones; Tarántula = Theraphosidae; Caracol = Cornu aspersum; Tiranosaurio = Tyrannosaurus rex; Triceratops = Triceratops; Mamut lanudo = Mammuthus primigenius
+
+== cosas | Cosas y monumentos | Mundo real
+@ wikipedia | Monumentos
+Torre Eiffel; Estatua de la Libertad; Coliseo = Coliseo de Roma; Gran Muralla China; Taj Mahal; Machu Picchu; Gran Pirámide de Guiza; Esfinge de Guiza = Gran Esfinge de Guiza; Stonehenge ~ en:Stonehenge; Sagrada Familia = Templo Expiatorio de la Sagrada Familia; Alhambra; Torre de Pisa ~ en:Leaning Tower of Pisa; Big Ben; Cristo Redentor = Cristo Redentor (Río de Janeiro); Ópera de Sídney; Partenón; Acueducto de Segovia; Moái; Monte Everest; Puente Golden Gate ~ en:Golden Gate Bridge; Atomium; Monte Rushmore = Monumento Nacional Monte Rushmore
+@ wikipedia | Comida
+Pizza; Hamburguesa; Paella = Paella; Tortilla de patatas; Sushi; Croqueta; Churro; Gazpacho; Jamón ibérico; Taco; Cruasán; Chocolate; Helado; Queso; Huevo frito; Plátano = Banana; Sandía = Citrullus lanatus ~ en:Watermelon; Piña = Ananas comosus; Aguacate = Persea americana ~ en:Avocado; Café; Cerveza; Palomitas de maíz
+@ wikipedia | Objetos
+Bicicleta ~ en:Bicycle; Tren; Avión; Submarino; Helicóptero; Cohete espacial = Cohete; Globo aerostático; Guitarra; Piano; Violín; Batería = Batería (instrumento musical); Teléfono móvil ~ en:Smartphone; Televisión = Televisor; Microondas = Horno microondas; Lavadora; Paraguas ~ en:Umbrella; Gafas; Reloj de arena; Brújula; Telescopio ~ en:Refracting telescope; Microscopio ~ en:Optical microscope; Tijeras; Martillo; Bombilla = Lámpara incandescente; Balón de fútbol; Monopatín; Cubo de Rubik; Ajedrez; Dado ~ en:Dice; Lego = Lego (juguete) ~ en:Lego; Game Boy; Papel higiénico; Inodoro; Cepillo de dientes; Sofá; Mechero = Encendedor ~ en:Lighter; Cactus = Cactaceae; Luna; Sol ~ en:Sun; Volcán ~ en:Volcano; Arcoíris = Arcoíris
+
+== smash | Super Smash Bros. | Videojuegos
++ videojuegos/mario; videojuegos/donkey-kong; videojuegos/link; videojuegos/samus-aran; videojuegos/yoshi; videojuegos/kirby; videojuegos/fox-mccloud; videojuegos/luigi; videojuegos/princesa-peach; videojuegos/princesa-daisy; videojuegos/bowser; videojuegos/princesa-zelda; videojuegos/ganondorf; videojuegos/meta-knight; videojuegos/wario; videojuegos/solid-snake; videojuegos/diddy-kong; videojuegos/sonic; videojuegos/rey-dedede; videojuegos/mega-man; videojuegos/pac-man; videojuegos/estela; videojuegos/ryu; videojuegos/ken-masters; videojuegos/cloud-strife; videojuegos/ridley; videojuegos/simon-belmont; videojuegos/king-k-rool; videojuegos/canela; videojuegos/steve; videojuegos/sefirot; videojuegos/sora
++ pokemon/25; pokemon/39; pokemon/172; pokemon/150; pokemon/448; pokemon/658; pokemon/727
+@ smashbros | Super Smash Bros. | smash
+Samus Oscura ~ dark_samus; Ness ~ ness; Captain Falcon ~ captain_falcon; Ice Climbers ~ ice_climber; Sheik ~ sheik; Dr. Mario ~ dr_mario; Falco ~ falco; Marth ~ marth; Lucina ~ lucina; Link niño ~ young_link; Roy ~ roy; Chrom ~ chrom; Mr. Game & Watch ~ mr_game_and_watch; Pit ~ pit; Pit Sombrío ~ black_pit; Samus Zero ~ zero_suit_samus; Ike ~ ike; Entrenador Pokémon ~ pokemon_trainer; Lucas ~ lucas; Olimar ~ pikmin_and_olimar; R.O.B. ~ robot; Toon Link ~ toon_link; Wolf ~ wolf; Aldeano ~ murabito; Entrenadora de Wii Fit ~ wii_fit_trainer; Little Mac ~ little_mac; Luchador Mii ~ mii_fighter; Palutena ~ palutena; Daraen ~ reflet; Shulk ~ shulk; Bowsy ~ koopa_jr; Dúo Duck Hunt = Dúo Duck Hunt (SSBU) ~ duck_hunt; Corrin ~ kamui; Bayonetta ~ bayonetta; Inkling ~ inkling; Richter ~ richter; Planta Piraña ~ packun_flower; Joker ~ joker; Héroe ~ dq_hero; Banjo y Kazooie ~ banjo_and_kazooie; Terry Bogard ~ terry; Byleth = Byleth Eisner ~ byleth; Min Min ~ minmin; Pyra y Mythra = Pyra (SSBU) ~ homura; Kazuya Mishima = Kazuya (SSBU) ~ kazuya
+
+== super-mario | Super Mario | Videojuegos
++ videojuegos:Super Mario; videojuegos:Donkey Kong; smash/dr-mario; smash/bowsy; smash/planta-pirana
+@ mario | Super Mario | en
+Birdo; Toadette; Koopalines ~ Koopalings; Goomba; Koopa Troopa; Bob-omb; Chomp Cadenas = Chomp cadenas ~ Chain Chomp; Pauline ~ Pauline (Nintendo); Caco Gazapo ~ Nabbit; Geno ~ Geno (Super Mario RPG); Mallow ~ Mallow (Super Mario RPG)
+Boo ~ amiibo:Boo - Golf; Bebé Mario ~ amiibo:Baby Mario - Golf; Bebé Luigi ~ amiibo:Baby Luigi - Golf; Mario de Metal ~ amiibo:Metal Mario - Golf; Peach de Oro Rosa = Peach de oro rosa ~ amiibo:Pink Gold Peach - Golf; Capitana Sirope ~ anilist:Captain Syrup
+
+== zelda | The Legend of Zelda | Videojuegos
++ videojuegos:The Legend of Zelda; smash/sheik; smash/link-nino; smash/toon-link
+@ zelda | The Legend of Zelda | amiibo
+Guardián ~ Guardian; Daruk; Tureli ~ Tulin; Yunobo; Sidón = Sidon ~ Sidon; Riju; Mipha; Revali; Bokoblin; Urbosa; Link Lobo ~ Midna & Wolf Link; Loftwing = Pelícaro ~ Zelda & Loftwing
+Prunia ~ en:Purah; Gerudo ~ en:Gerudo
+Skull Kid ~ anilist:Skull Kid; Fiera Deidad = Máscara de la Fiera Deidad ~ anilist:Kishin Link; Kafei ~ anilist:Kafei; Anju ~ anilist:#4204; Vaati ~ anilist:Vaati; Ezero ~ anilist:Ezlo; Zant ~ anilist:Zant; Malon ~ anilist:Malon; Navi ~ anilist:#26387; Saria ~ anilist:#21505; Kaepora Gaebora ~ anilist:Kepora Gebora; Volvagia ~ anilist:Volvagia; Gran Hada ~ anilist:The Great Fairy of Dragonflies
+
+== nintendo | Nintendo | Videojuegos
++ videojuegos:Super Mario; videojuegos:Donkey Kong; videojuegos:The Legend of Zelda; videojuegos:Metroid; videojuegos:Kirby; videojuegos:Star Fox; videojuegos:Animal Crossing; super-mario:Super Mario; zelda:The Legend of Zelda
++ smash/samus-oscura; smash/ness; smash/captain-falcon; smash/ice-climbers; smash/sheik; smash/dr-mario; smash/falco; smash/marth; smash/lucina; smash/link-nino; smash/roy; smash/chrom; smash/mr-game-watch; smash/pit; smash/pit-sombrio; smash/samus-zero; smash/ike; smash/lucas; smash/olimar; smash/r-o-b; smash/toon-link; smash/wolf; smash/aldeano; smash/entrenadora-de-wii-fit; smash/little-mac; smash/luchador-mii; smash/palutena; smash/daraen; smash/shulk; smash/bowsy; smash/duo-duck-hunt; smash/corrin; smash/inkling; smash/planta-pirana; smash/byleth; smash/min-min; smash/pyra-y-mythra; pokemon/25
+
+== playstation | PlayStation | Videojuegos
++ videojuegos:Crash Bandicoot; videojuegos:Spyro; videojuegos:God of War; videojuegos:Uncharted; videojuegos:The Last of Us; videojuegos:Metal Gear; videojuegos:Final Fantasy; videojuegos:Devil May Cry; videojuegos:Tekken; videojuegos:Silent Hill; videojuegos:Tomb Raider; videojuegos/alucard; videojuegos/leon-s-kennedy; videojuegos/jill-valentine; videojuegos/chris-redfield; videojuegos/nemesis; smash/joker
+@ playstation | PlayStation | en
+Aloy = horizonzerodawn:Aloy ~ Aloy; Ratchet y Clank = wikipedia:Ratchet & Clank ~ Ratchet and Clank (characters); Sackboy = littlebigplanet:Sackboy ~ Sackboy; Astro Bot = wikipedia:Astro Bot ~ Astro Bot; PaRappa = wikipedia:PaRappa the Rapper ~ PaRappa; Elena Fisher = uncharted:Elena Fisher; Chloe Frazer = uncharted:Chloe Frazer; Abby = thelastofus:Abby Anderson ~ Abby (The Last of Us); Trico = wikipedia:The Last Guardian (videojuego) ~ Trico (The Last Guardian); Sir Daniel Fortesque = wikipedia:MediEvil ~ MediEvil; Kat = wikipedia:Gravity Rush ~ Kat (Gravity Rush); Aya Brea = wikipedia:Aya Brea; Eve = wikipedia:Stellar Blade ~ Eve (Stellar Blade); Sweet Tooth = wikipedia:Twisted Metal ~ Sweet Tooth (Twisted Metal); Kazuma Kiryu = wikipedia:Yakuza (videojuego); 2B = nier:YoRHa Número 2 Modelo B ~ 2B; 9S = nier:YoRHa Número 9 Modelo S ~ 9S; Futaba Sakura = megamitensei:Futaba Sakura; Ann Takamaki = megamitensei:Ann Takamaki; Morgana = megamitensei:Morgana ~ Morgana (Persona); Heather Mason = silenthill:Heather Mason; Croc = wikipedia:Croc: Legend of the Gobbos ~ Croc: Legend of the Gobbos; Quiet = metalgear:Quiet ~ Quiet (Metal Gear); Psycho Mantis = metalgear:Psycho Mantis; LocoRoco = wikipedia:LocoRoco ~ LocoRoco; Patapon = wikipedia:Patapon ~ Patapon
+
+== final-fantasy | Final Fantasy y Kingdom Hearts | Videojuegos
++ videojuegos:Final Fantasy; videojuegos:Kingdom Hearts
+@ finalfantasy | Final Fantasy | en
+Barret Wallace; Yuffie Kisaragi; Vincent Valentine; Cid Highwind; Zack Fair; Cait Sith ~ Cait Sith (Final Fantasy); Rinoa Heartilly; Vivi = Vivi Ornitier ~ Vivi Ornitier; Yitán = Yitán Tribal ~ Zidane Tribal; Garnet = Garnet von Alexandros XVII ~ Garnet Til Alexandros XVII; Kefka = Kefka Palazzo ~ Kefka Palazzo; Terra = Terra Branford ~ Terra Branford; Celes = Celes Chere ~ Celes Chere; Locke = Locke Cole ~ Locke Cole; Cecil = Cecil Harvey ~ Cecil Harvey; Moguri ~ Moogle; Cactilio ~ Cactuar; Balthier ~ anilist:Balthier; Fran ~ anilist:#32633; Vaan ~ anilist:Vaan; Ashe ~ anilist:Ashelia B'nargin Dalmasca; Basch = Basch fon Ronsenburg ~ anilist:Basch Fon Ronsenburg; Penelo ~ anilist:Penelo; Vanille = Oerba Dia Vanille ~ Oerba Dia Vanille; Noctis = Noctis Lucis Caelum ~ Noctis Lucis Caelum; Rikku; Lulu ~ Lulu (Final Fantasy)
+@ kingdomhearts | Kingdom Hearts | anilist
+Roxas; Axel; Xion; Aqua ~ #56993; Ventus; Terra (Kingdom Hearts) = Terra ~ Terra; Vanitas; Naminé; Xemnas; Xigbar; Saïx; Larxene; Marluxia; Demyx
+
+== sonic | Sonic | Videojuegos
++ videojuegos:Sonic
+@ sonic | Sonic | anilist
+Rouge = Rouge the Bat ~ Rouge the Bat; Cream = Cream the Rabbit ~ Cream the Rabbit; Cosmo; Cheese; Maria Robotnik; Vector = Vector the Crocodile ~ Vector the Crocodile; Espio = Espio the Chameleon ~ Espio the Chameleon; Big = Big the Cat ~ Big the Cat; Charmy = Charmy Bee ~ Charmy Bee; Tikal = Tikal the Echidna ~ Tikal the Echidna; Vanilla = Vanilla the Rabbit ~ Vanilla the Rabbit; Chris Thorndyke = Christopher Thorndyke ~ Christopher Thorndyke; Bokkun; Chaos ~ #14758; Emerl; Bocoe = Decoe and Bocoe ~ Bocoe; Decoe; Metal Sonic; Mephiles = Mephiles the Dark ~ #355458; Gerald Robotnik; Black Doom ~ #355457; Omega = E-123 Omega ~ E-123; Biolizard
+
+== lucha | Juegos de lucha | Videojuegos
++ videojuegos:Street Fighter; videojuegos:Mortal Kombat; videojuegos:Tekken; smash/terry-bogard; smash/kazuya-mishima
+@ streetfighter | Street Fighter | en
+E. Honda; Zangief; Dhalsim; Sagat ~ Sagat (Street Fighter); Vega ~ Vega (Street Fighter); Balrog ~ Balrog (Street Fighter); Akuma ~ Akuma (Street Fighter); Sakura = Sakura Kasugano ~ Sakura Kasugano; Dan = Dan Hibiki ~ Dan Hibiki; Juri = Juri Han ~ Juri (Street Fighter); T. Hawk; Dee Jay; Dudley ~ Dudley (Street Fighter); Mike Haggar; Poison ~ Poison (Final Fight)
+@ mortalkombat | Mortal Kombat | en
+Sonya Blade; Jax ~ Jax (Mortal Kombat); Shang Tsung; Shao Kahn; Mileena; Reptile ~ Reptile (Mortal Kombat); Baraka ~ Baraka (Mortal Kombat); Kung Lao; Jade ~ Jade (Mortal Kombat); Cassie Cage; Kano ~ Kano (Mortal Kombat); Ermac
+@ tekken | Tekken | en
+King ~ King (Tekken); Eddy Gordo; Ling Xiaoyu; Anna Williams ~ Anna Williams (Tekken); Lars Alexandersson; Christie Monteiro
+@ snk | The King of Fighters | en
+Mai Shiranui; Kyo Kusanagi; Iori Yagami; Geese Howard; Rock Howard
+@ soulcalibur | Soulcalibur | en
+Ivy = Ivy ~ Ivy Valentine; Nightmare ~ Nightmare (Soulcalibur); Taki ~ Taki (Soulcalibur); Voldo; Sophitia ~ Sophitia Alexandra
+@ wikipedia | Dead or Alive | en
+Kasumi = Kasumi (Dead or Alive) ~ Kasumi (Dead or Alive); Ayane = Ayane (Dead or Alive) ~ Ayane (Dead or Alive)
+@ wikipedia | Darkstalkers | en
+Morrigan = Morrigan Aensland ~ Morrigan Aensland; Felicia = Felicia (Darkstalkers) ~ Felicia (Darkstalkers)
+
+== lol | League of Legends | Videojuegos
+* lol
+
+== animal-crossing | Animal Crossing | Videojuegos
++ videojuegos:Animal Crossing
+* vecinos
+
+== dragon-ball | Dragon Ball | Anime
++ anime:Dragon Ball
+@ dragonball | Dragon Ball | anilist
+Bardock; Androide 17 = Androide Número 17 ~ Jinzouningen 17-gou; Androide 16 = Androide Número 16 ~ Jinzouningen 16-gou; Videl; Son Goten ~ Goten Son; Ten Shin Han ~ Tenshinhan; Yamcha; Lunch; Chi-Chi ~ #2102; Pan ~ #3168; Arale = Arale Norimaki ~ Arale Norimaki; Shenron = Shen Long ~ Shen Long; Mr. Popo; Mai ~ #2143; Chaoz ~ Chaozu; Puar ~ Pu'ar; Kaio del Norte ~ Kita no Kaiou; Karin ~ #7309; Dende; Oolong; Yajirobe; Tao Pai Pai; Raditz; Kaio-shin del Este ~ Higashi no Kaioushin; Piccolo Daimaō ~ Piccolo Daimaou; Umigame; Bubbles; Ginyu = Capitán Ginyu ~ Ginyu; Oob ~ #9392; Pilaf; Bra ~ #2733; Kami-sama ~ #6108; Nappa; Paikuhan; Kaio-shin Anciano = Kaioshin Anciano ~ Rou Dai Kaioshin; Shu ~ #2133; Gyūmaō = Ox Satán ~ Gyuumaou; Dr. Brief ~ Briefs Hakase; Uranai Baba ~ Baba Uranai; General Blue; Upa ~ #2096; Bora; Androide 8 = Androide Número 8 ~ Jinzouningen 8-gou
+
+== one-piece | One Piece | Anime
++ anime:One Piece
+@ onepiece | One Piece | anilist
+Donquixote Doflamingo ~ Doflamingo Donquixote; Barbablanca = Edward Newgate ~ Newgate Edward; Jinbe; Corazón = Donquixote Rosinante ~ Rosinante Donquixote; Charlotte Katakuri ~ Katakuri Charlotte; Yamato; Perona; Bon Clay = Bentham ~ Bentham; Dracule Mihawk; Sabo; Nefertari Vivi ~ Vivi Nefertari; Crocodile; Bartholomew Kuma ~ Kuma Bartholomew; Aokiji = Kuzan ~ Kuzan; Silvers Rayleigh ~ Rayleigh Silvers; Garp = Monkey D. Garp ~ Garp; Gol D. Roger ~ Roger Gold; Smoker; Uta ~ #270493; Kōzuki Oden = Kozuki Oden ~ Oden Kouzuki; Barbanegra = Marshall D. Teach ~ Teach Marshall; Marco; Eustass Kid ~ Kid Eustass; Jewelry Bonney; Bartolomeo; Enel; Carrot; Fujitora = Issho ~ Isshou; Kizaru = Borsalino ~ Borsalino; Koby; Vinsmoke Reiju ~ Reiju Vinsmoke; Rob Lucci ~ Lucci Rob; Kaidō = Kaido ~ Kaidou; Monkey D. Dragon ~ #4884; Bepo; Tashigi; Shirahoshi; Koala; Laboon; Emporio Ivankov ~ Ivankov Emporio; Charlotte Pudding ~ Pudding Charlotte; Akainu = Sakazuki ~ Sakazuki; Big Mom = Charlotte Linlin ~ Linlin Charlotte
+
+== naruto | Naruto | Anime
++ anime:Naruto
+@ naruto | Naruto | anilist
+Shikamaru Nara; Minato Namikaze; Pain; Obito Uchiha ~ Tobi; Might Guy ~ Guy Might; Neji Hyūga ~ Neji Hyuuga; Temari; Deidara; Zabuza Momochi; Sasori; Kurama; Konan; Kushina Uzumaki; Sai ~ #1901; Hashirama Senju; Haku; Ino Yamanaka; Shisui Uchiha; Tobirama Senju; Tenten; Kiba Inuzuka; Killer B ~ Killer Bee; Iruka Umino; Hidan; Akamaru; Kimimaro ~ Kimimaro Kaguya; Kisame Hoshigaki; Yamato; Asuma Sarutobi; Anko Mitarashi; Kabuto Yakushi; Shino Aburame; Suigetsu Hōzuki ~ Suigetsu Houzuki; Konohamaru Sarutobi; Hanabi Hyūga ~ Hanabi Hyuuga; Kurenai Yūhi ~ Kurenai Yuuhi; Rin Nohara; Chōji Akimichi ~ Chouji Akimichi; Hiruzen Sarutobi; Gamabunta; Teuchi; Kankurō ~ Kankuro; Pakkun; Shizune
+
+== bleach | Bleach | Anime
++ anime:Bleach
+@ bleach | Bleach | anilist
+Kisuke Urahara; Yoruichi Shihōin ~ Yoruichi Shihouin; Ulquiorra Cifer; Grimmjow Jaegerjaquez; Orihime Inoue; Tōshirō Hitsugaya ~ Toushirou Hitsugaya; Byakuya Kuchiki; Shunsui Kyōraku ~ Jirou Sakuranosuke Shunsui Kyouraku; Shinji Hirako; Gin Ichimaru; Renji Abarai; Suì-Fēng ~ Soi Fon; Uryū Ishida ~ Uryuu Ishida; Nelliel = Nelliel Tu Odelschwanck ~ Nelliel Odelschwanck; Rangiku Matsumoto; Yasutora Sado; Retsu Unohana; Mayuri Kurotsuchi; Zangetsu; Shūhei Hisagi ~ Shuuhei Hisagi; Yachiru Kusajishi; Ikkaku Madarame; Kon ~ #1089; Genryūsai Yamamoto = Shigekuni Yamamoto Genryūsai ~ Genryuusai Yamamoto; Tier Harribel; Nemu Kurotsuchi; Coyote Starrk; Jūshirō Ukitake ~ Juushirou Ukitake; Kūkaku Shiba ~ Kuukaku Shiba; Isshin Kurosaki; Kaname Tōsen ~ Kaname Tousen; Hiyori Sarugaki; Nanao Ise; Yumichika Ayasegawa; Lisa Yadōmaru ~ Lisa Yadoumaru; Sajin Komamura; Izuru Kira; Tatsuki Arisawa; Isane Kotetsu; Karin Kurosaki; Hanatarō Yamada ~ Hanatarou Yamada; Szayelaporro Granz ~ Szayel Aporro Grantz; Momo Hinamori; Kensei Muguruma; Masaki Kurosaki; Mashiro Kuna; Nnoitra Gilga; Kaien Shiba; Yuzu Kurosaki; Ganju Shiba; Don Kanonji ~ Don Kan'onji
+
+== my-hero-academia | My Hero Academia | Anime
++ anime:My Hero Academia
+@ myheroacademia | My Hero Academia | anilist:Boku no Hero Academia
+Shōta Aizawa = Shota Aizawa ~ Shouta Aizawa; Eijirō Kirishima = Eijiro Kirishima ~ Eijirou Kirishima; Tomura Shigaraki; Denki Kaminari; Tsuyu Asui; Kyōka Jirō = Kyoka Jiro ~ Kyouka Jirou; Fumikage Tokoyami; Momo Yaoyorozu; Mina Ashido; Tenya Iida; Midnight = Nemuri Kayama ~ Nemuri Kayama; Mt. Lady = Yu Takeyama ~ Yuu Takeyama; Hanta Sero; Tōru Hagakure = Toru Hagakure ~ Tooru Hagakure; Yūga Aoyama = Yuga Aoyama ~ Yuuga Aoyama; All For One; Present Mic = Hizashi Yamada ~ Hizashi Yamada; Mezō Shōji = Mezo Shoji ~ Mezou Shouji; Minoru Mineta; Mashirao Ojiro; Kurogiri; Kōji Kōda = Koji Koda ~ Kouji Kouda; Nezu; Inko Midoriya; Rikidō Satō = Rikido Sato ~ Rikidou Satou; Thirteen = Anan Kurose ~ Anan Kurose; Kamui Woods = Shinji Nishiya ~ Shinji Nishiya; Snipe ~ #191596; Naomasa Tsukauchi; Ectoplasm; Cementoss = Ken Ishiyama ~ Ken Ishiyama; Recovery Girl = Chiyo Shuzenji ~ Chiyo  Shuuzenji; Vlad King = Sekijiro Kan ~ Sekijiro Kan; Endeavor = Enji Todoroki ~ Enji Todoroki; Hawks = Keigo Takami ~ Keigo Takami; Dabi ~ Dabi; Himiko Toga; Twice = Jin Bubaigawara ~ Jin Bubaigawara; Stain = Chizome Akaguro ~ Chizome Akaguro; Mirio Tōgata = Mirio Togata ~ Mirio Toogata; Tamaki Amajiki; Nejire Hadō = Nejire Hado ~ Nejire Hadou; Eri ~ #126093; Overhaul = Kai Chisaki ~ Kai Chisaki; Hitoshi Shinsō = Hitoshi Shinso ~ Hitoshi Shinsou; Mei Hatsume; Best Jeanist = Tsunagu Hakamada ~ #143536; Gran Torino = Sorahiko Torino ~ Sorahiko Torino
+
+== jojo | JoJo's Bizarre Adventure | Anime
++ anime:JoJo's Bizarre Adventure
+@ jojo | JoJo's Bizarre Adventure | anilist:JoJo no Kimyou na Bouken
+Josuke Higashikata ~ Jousuke Higashikata; Yoshikage Kira; Rohan Kishibe; Bruno Bucciarati; Noriaki Kakyoin ~ Noriaki Kakyouin; Jean Pierre Polnareff ~ Jean-Pierre Polnareff; Guido Mista; Narancia Ghirga; Jonathan Joestar; Okuyasu Nijimura; Caesar Zeppeli = Caesar Anthonio Zeppeli ~ Caesar Zeppeli; Robert E. O. Speedwagon; Koichi Hirose ~ Kouichi Hirose; Leone Abbacchio; Mohammed Avdol = Muhammad Avdol ~ Mohammed Avdol; Diavolo; Iggy; Vinegar Doppio; Pannacotta Fugo; Lisa Lisa; Risotto Nero; Trish Una; Kars; Rudol von Stroheim; Will A. Zeppeli = William Anthonio Zeppeli ~ Will A. Zeppeli; Wamuu; Reimi Sugimoto ~ Reimi  Sugimoto; Hol Horse; Yukako Yamagishi; Mikitaka Hazekura ~ Mikitaka Hasekura; Tonio Trussardi; Erina Pendleton; Suzi Q ~ Suzie Q; Ghiaccio; Prosciutto; Esidisi ~ ACDC; Hayato Kawajiri; Tomoko Higashikata; Smokey Brown; Boingo; Coco Jumbo; Cioccolata; Holy Kujo ~ Holly Kuujou; Akira Otoishi; Secco; Melone; Pesci; Santana; Jolyne Cujoh = Jolyne Cujoh ~ Jolyne Kuujou
+
+== hunter-x-hunter | Hunter × Hunter | Anime
++ anime:Hunter × Hunter
+@ hunterxhunter | Hunter × Hunter | anilist:Hunter x Hunter
+Chrollo Lucilfer; Meruem; Leorio = Leorio Paradinight ~ Leorio Paradinight; Feitan ~ Feitan Portor; Isaac Netero; Shizuku ~ Shizuku Murasaki; Neferpitou; Illumi Zoldyck; Kite; Biscuit Krueger; Alluka Zoldyck; Komugi; Machi ~ Machi Komacine; Ging Freecss; Knuckle Bine; Pakunoda; Shaiapouf; Ikalgo; Morel Mackernasey; Canary; Shalnark ~ Shalnark Ryuseih; Zeno Zoldyck; Pariston Hill; Wing ~ #22521; Kalluto Zoldyck; Silva Zoldyck; Uvogin; Nobunaga Hazama; Menchi; Meleoron; Knov; Ponzu; Palm Siberia; Melody ~ Senritsu; Phinks ~ Phinks Magcub; Shoot McMahon; Mito Freecss; Zushi ~ #43931; Satotz; Neon Nostrade; Menthuthuyoupi; Gotoh ~ #60009; Razor; Cheadle Yorkshire; Leroute; Cheetu; Pokkle; Hanzo ~ Hanzou; Tonpa; Welfin
+
+== ataque-a-los-titanes | Ataque a los titanes | Anime
++ anime:Ataque a los titanes
+@ shingeki-no-kyojin | Ataque a los titanes | anilist:Shingeki no Kyojin
+Hange Zoë ~ Hange Zoe; Erwin Smith; Sasha Braus ~ Sasha Blouse; Reiner Braun; Jean Kirstein; Annie Leonhart; Historia Reiss ~ Krista Lenz; Zeke Jaeger ~ Zeke; Ymir; Connie Springer; Bertolt Hoover; Dot Pixis; Petra Ral; Grisha Jaeger ~ Grisha Yeager; Hitch Dreyse; Marco Bodt ~ Marco Bott; Hannes; Carla Jaeger ~ Carla Yeager; Keith Shadis; Mike Zacharius ~ Mike Zacharias; Rico Brzenska; Marlowe Freudenberg ~ Marlo Freudenberg; Nanaba; Moblit Berner; Kaya ~ #132738; Darius Zackly; Nile Dok; Oluo Bozado ~ Oluo Bozard; Floch Forster; Gabi Braun; Falco Grice; Pieck Finger ~ Pieck; Porco Galliard; Colt Grice; Kenny Ackerman; Onyankopon; Yelena; Theo Magath; Rod Reiss; Uri Reiss; Frieda Reiss; Erd Gin ~ Eld Gin; Gunther Schultz; Mina Carolina; Dina Fritz; Marcel Galliard; Kiyomi Azumabito; Willy Tybur
+
+== kimetsu-no-yaiba | Kimetsu no Yaiba | Anime
++ anime:Kimetsu no Yaiba
+@ kimetsu-no-yaiba | Kimetsu no Yaiba | anilist
+Giyū Tomioka = Giyu Tomioka ~ Giyuu Tomioka; Shinobu Kochō = Shinobu Kocho ~ Shinobu Kochou; Tengen Uzui; Mitsuri Kanroji; Kanao Tsuyuri; Muichirō Tokitō = Muichiro Tokito ~ Muichirou Tokitou; Akaza; Obanai Iguro; Sanemi Shinazugawa; Sabito; Genya Shinazugawa; Gyōmei Himejima = Gyomei Himejima ~ Gyoumei Himejima; Dōma = Doma ~ Douma; Yoriichi Tsugikuni; Tamayo; Daki; Gyūtarō = Gyutaro ~ Gyuutarou; Hotaru Haganezuka; Rui ~ #139739; Sakonji Urokodaki; Yushirō = Yushiro ~ Yushirou; Kagaya Ubuyashiki; Enmu; Makomo; Suma; Makio; Hinatsuru; Kanae Kochō = Kanae Kocho ~ Kanae Kochou; Aoi Kanzaki; Susamaru; Senjurō Rengoku = Senjuro Rengoku ~ Senjurou Rengoku; Chachamaru; Murata; Shinjurō Rengoku = Shinjuro Rengoku ~ Shinjurou Rengoku; Nakime; Jigorō Kuwajima = Jigoro Kuwajima ~ Jigorou Kuwajima; Amane Ubuyashiki; Kie Kamado; Tanjurō Kamado = Tanjuro Kamado ~ Tanjurou Kamado; Kyōgai = Kyogai ~ Kyougai; Kaigaku; Yahaba; Gyokko; Hantengu; Kotetsu
+
+== jujutsu-kaisen | Jujutsu Kaisen | Anime
++ anime:Jujutsu Kaisen
+@ jujutsu-kaisen | Jujutsu Kaisen | anilist
+Kento Nanami; Maki Zenin; Yūta Okkotsu = Yuta Okkotsu ~ Yuuta Okkotsu; Toge Inumaki; Suguru Getō = Suguru Geto ~ Suguru Getou; Tōji Fushiguro = Toji Fushiguro ~ Touji Fushiguro; Aoi Tōdō = Aoi Todo ~ Aoi Toudou; Chōsō = Choso ~ Chousou; Mahito; Kasumi Miwa; Panda; Shōko Ieiri = Shoko Ieiri ~ Shouko Ieiri; Kinji Hakari; Mei Mei; Utahime Iori; Yuki Tsukumo; Junpei Yoshino; Mai Zenin; Mechamaru = Kokichi Muta ~ Koukichi Muta; Kenjaku; Jōgo = Jogo ~ Jougo; Riko Amanai; Takuma Ino; Noritoshi Kamo ~ Noritoshi  Kamo; Hanami; Mahoraga = General Divino de las Ochos Hojas Divergentes del Sila: Demonio Mahoraga ~ Yatsuka no Tsurugi Ikaishinshou Makora; Atsuya Kusakabe; Momo Nishimiya; Masamichi Yaga; Kiyotaka Ijichi; Akari Nitta; Tsumiki Fushiguro; Uraume; Naobito Zenin; Wasuke Itadori; Yū Haibara = Yu Haibara ~ Yuu Haibara; Dagon; Ui Ui ~ #217290; Yoshinobu Gakuganji; Haruta Shigemo; Misato Kuroi; Kechizu; Naoya Zenin; Hiromi Higuruma; Hajime Kashimo; Rika Orimoto; Takako Uro
+
+== disney-y-pixar | Disney y Pixar | Dibujos y cine
++ animacion:Disney; animacion:Pixar
+@ disney | Disney | en
+Capitán Garfio ~ Captain Hook; Pinocho = Pinocho ~ Pinocchio (Disney character); Jasmín = Jasmine ~ Jasmine (Aladdin); Timón ~ Timon and Pumbaa; Mufasa; Nala ~ Nala (The Lion King); Gastón = Gaston ~ Gaston (Beauty and the Beast); Mirabel = Mirabel Madrigal ~ Mirabel Madrigal; Raya ~ Raya (Disney character); Anna ~ Anna (Frozen); Kristoff ~ Kristoff (Frozen); Pluto ~ Pluto (Disney); Daisy = Daisy Duck ~ Daisy Duck; Tío Gilito = Scrooge McDuck ~ Scrooge McDuck; Pete = Pete ~ Pete (Disney); Chip y Chop = Chip y Dale ~ Chip 'n' Dale; Ígor = Igor ~ Eeyore; Tigger; Piglet ~ Piglet (Winnie-the-Pooh); Jack Skellington; Reina Malvada = La Reina Malvada ~ Evil Queen (Disney); Oswald = Oswald, el conejo afortunado ~ Oswald the Lucky Rabbit; Pepito Grillo ~ Jiminy Cricket
+@ pixar | Pixar | en
+Jessie ~ Jessie (Toy Story); Remy ~ Remy (Ratatouille); Carl Fredricksen; Alegría ~ Joy (Inside Out); Mate = Tom Mate ~ Mater (Cars); Elastigirl = Helen Parr ~ Elastigirl
+
+== los-simpson | Los Simpson | Dibujos y cine
++ animacion:Los Simpson
+@ simpsons | Los Simpson | simpsons
+Abuelo Simpson = Abraham Simpson ~ 6; Patty Bouvier ~ 7; Selma Bouvier ~ 8; Maude Flanders ~ 10; Rod Flanders ~ 11; Todd Flanders ~ 12; Waylon Smithers ~ 14; Seymour Skinner ~ 18; Superintendente Chalmers = Gary Chalmers ~ 19; Edna Krabappel ~ 20; Otto Mann ~ 21; Ralph Wiggum ~ 25; Barney Gumble ~ 26; Carl Carlson ~ 27; Lenny Leonard ~ 28; Jefe Wiggum = Clancy Wiggum ~ 29; Dr. Hibbert = Julius Hibbert ~ 31; Profesor Frink = John Frink ~ 33; Actor Secundario Bob = Bob Patiño ~ 35; Martin Prince ~ 36; Nelson Muntz ~ 37; Jimbo Jones ~ 38; Kearney ~ 39; Dolph ~ 40; Disco Stu ~ 41; Alcalde Quimby = Joe Quimby ~ 42; Tony el Gordo ~ 43; Actor Secundario Mel = Melvin Van Horne ~ 45; Jeff Albertson ~ 46; Kent Brockman ~ 47; Willie ~ 48; Cletus = Cletus Spuckler ~ 49; Dr. Nick = Nick Riviera ~ 51; Elizabeth Hoover ~ 52; Mona Simpson ~ 53; Troy McClure ~ 54; Reverendo Lovejoy = Timothy Lovejoy ~ 55; Helen Lovejoy ~ 56; Serpiente = Snake ~ 58; Kang ~ 97; Duffman ~ 61; Gil Gunderson ~ 65; Herman = Herman ~ 66; Artie Ziff ~ 67; Lionel Hutz ~ 68; Agnes Skinner ~ 72; Hans Topo ~ 77; Rainier Wolfcastle ~ 81; Frank Grimes ~ 82; Manjula = Manjula Nahasapeemapetilon ~ 86; Loca de los Gatos = Eleanor Abernathy ~ 90; Kirk Van Houten ~ 24; Luann Van Houten ~ 23
+
+== star-wars | Star Wars | Dibujos y cine
++ cine:Star Wars
+@ starwars | Star Wars | en
+Qui-Gon Jinn; Conde Dooku = Dooku ~ Count Dooku; General Grievous = Grievous ~ General Grievous; Mace Windu; Lando Calrissian; Finn ~ Finn (Star Wars); Poe Dameron; Jyn Erso; Cassian Andor; Almirante Ackbar = Gial Ackbar ~ Admiral Ackbar; Tarkin = Wilhuff Tarkin ~ Grand Moff Tarkin; Wicket = Wicket Wystri Warrick ~ Wicket W. Warrick; Jango Fett; Asajj Ventress; Capitana Phasma = Phasma ~ Captain Phasma; Snoke; Ezra Bridger; Sabine Wren; Hera Syndulla; Kanan Jarrus; Thrawn = Mitth'raw'nuruodo ~ Grand Admiral Thrawn; Capitán Rex = CT-7567 ~ Captain Rex; Cad Bane; Bo-Katan Kryze; Watto; K-2SO; General Hux = Armitage Hux ~ General Hux; Maz Kanata; Rose Tico; Orson Krennic = Orson Callan Krennic ~ Orson Krennic; Mon Mothma; Tusken = Morador de las arenas ~ Tusken Raiders; Soldado de asalto = Soldado de asalto ~ Stormtrooper (Star Wars); Moff Gideon = Gideon ~ Moff Gideon; Fennec Shand; Darth Revan = Revan ~ Revan; Cal Kestis; Bib Fortuna; Darth Bane
+
+== harry-potter | Harry Potter | Dibujos y cine
++ cine:Harry Potter
+@ harrypotter | Harry Potter | en
+Neville Longbottom; Ginny Weasley = Ginevra Weasley ~ Ginny Weasley; Remus Lupin; Lucius Malfoy ~ hp:lucius.jpg; Newt Scamander = Newton Scamander ~ Newt Scamander; Arthur Weasley ~ hp:arthur.jpg; Cedric Diggory ~ hp:cedric.png; Cho Chang ~ hp:cho.jpg; Vincent Crabbe ~ hp:crabbe.jpg; Gregory Goyle ~ hp:goyle.jpg; Argus Filch ~ hp:filch.jpg; Kingsley Shacklebolt ~ hp:kingsley.jpg; Señora Norris = Sra. Norris ~ hp:norris.JPG; Horace Slughorn ~ hp:slughorn.JPG
+
+== marvel | Marvel | Superhéroes
++ superheroes:Marvel
+
+== dc | DC | Superhéroes
++ superheroes:DC; superheroes:Batman
+@ dc | DC | heroes
+Hawkgirl = wikipedia:Chica Halcón ~ Hawkgirl; Zatanna = wikipedia:Zatanna ~ Zatanna; John Constantine = wikipedia:John Constantine ~ John Constantine; Doomsday = Doomsday (Nueva Tierra) ~ Doomsday; General Zod = Dru-Zod II (Nueva Tierra) ~ General Zod; Brainiac = Vril Dox I (Nueva Tierra) ~ Brainiac; Bizarro = Bizarro (Tierra 0) ~ Bizarro; Sinestro = Thaal Sinestro (Nueva Tierra) ~ Sinestro; Black Adam = wikipedia:Black Adam ~ Black Adam; Flash Reverso = Eobard Thawne (Nueva Tierra) ~ Professor Zoom; Capitán Frío = Leonard Snart (Nueva Tierra) ~ Captain Cold; Gorilla Grodd = Grodd (Nueva Tierra) ~ Gorilla Grodd; Cheetah = Barbara Minerva (Tierra 0) ~ Cheetah III; Ares = Ares (Tierra 0) ~ Ares; Black Manta = David Hyde (Tierra 0) ~ Black Manta; La Cosa del Pantano = Alec Holland (Nueva Tierra) ~ Swamp Thing; Lobo = Lobo (Nueva Tierra) ~ Lobo; Deadshot = Floyd Lawton (Tierra 0) ~ Deadshot; Red Hood = wikipedia:Jason Todd ~ Red Hood; Damian Wayne = Damian Wayne (Nueva Tierra) ~ Robin V; Huntress = wikipedia:Huntress ~ Huntress; Power Girl = Kara Zor-L (Tierra-Dos) ~ Power Girl; Blue Beetle = Jaime Reyes (Nueva Tierra) ~ Blue Beetle III; Firestorm = wikipedia:Firestorm ~ Firestorm; Plastic Man = Patrick O'Brian (Nueva Tierra) ~ Plastic Man
+
+== musica | Música | Mundo real
++ famosos/wolfgang-amadeus-mozart; famosos/ludwig-van-beethoven; famosos/johann-sebastian-bach; famosos/elvis-presley; famosos/michael-jackson; famosos/freddie-mercury; famosos/john-lennon; famosos/david-bowie; famosos/madonna; famosos/shakira; famosos/taylor-swift; famosos/rosalia; famosos/bad-bunny; famosos/lady-gaga; famosos/beyonce; famosos/eminem; famosos/bob-marley
+@ wikipedia | Música
+Paul McCartney; Mick Jagger; Bob Dylan; Jimi Hendrix; Kurt Cobain; Bruce Springsteen; Elton John; Prince = Prince; Stevie Wonder; Tina Turner; Whitney Houston; Aretha Franklin; Frank Sinatra; Louis Armstrong; Édith Piaf; Rihanna; Adele; Ariana Grande; Katy Perry; Billie Eilish; Dua Lipa; Justin Bieber; Harry Styles; Ed Sheeran; Bruno Mars; Drake = Drake (músico); Kanye West; Snoop Dogg; Kendrick Lamar; Rauw Alejandro; Karol G; Daddy Yankee; Enrique Iglesias; Julio Iglesias; Alejandro Sanz; Joaquín Sabina; Joan Manuel Serrat; Camarón de la Isla; Paco de Lucía; Rocío Jurado; Raphael = Raphael (cantante); Luis Miguel; Celia Cruz; C. Tangana; Aitana = Aitana (cantante); Bizarrap; Quevedo = Quevedo (cantante); Amy Winehouse; Ozzy Osbourne; Cher; Frédéric Chopin; Antonio Vivaldi; Luciano Pavarotti
+
+== deporte | Deportistas | Mundo real
++ famosos/lionel-messi; famosos/cristiano-ronaldo; famosos/diego-armando-maradona; famosos/pele; famosos/andres-iniesta; famosos/rafael-nadal; famosos/fernando-alonso; famosos/pau-gasol; famosos/michael-jordan; famosos/muhammad-ali; famosos/usain-bolt; famosos/alexia-putellas
+@ wikipedia | Deporte
+Kylian Mbappé; Neymar; Zinedine Zidane; Ronaldinho; Ronaldo Nazário = Ronaldo; David Beckham; Johan Cruyff; Xavi Hernández; Iker Casillas; Sergio Ramos; Gerard Piqué; Carles Puyol; Lamine Yamal; Vinícius Júnior; Erling Haaland; Luka Modrić; Robert Lewandowski; Pep Guardiola; José Mourinho; Vicente del Bosque; Aitana Bonmatí; Roger Federer; Novak Djokovic; Carlos Alcaraz; Serena Williams; Garbiñe Muguruza; LeBron James; Kobe Bryant; Stephen Curry; Shaquille O'Neal; Magic Johnson; Marc Gasol; Lewis Hamilton; Michael Schumacher; Ayrton Senna; Max Verstappen; Carlos Sainz = Carlos Sainz; Marc Márquez; Valentino Rossi; Jorge Lorenzo; Michael Phelps; Simone Biles; Nadia Comăneci; Mireia Belmonte; Carolina Marín; Miguel Induráin; Alberto Contador; Lance Armstrong; Tiger Woods; Mike Tyson; Ilia Topuria; Conor McGregor
+
+== monumentos | Lugares y monumentos | Mundo real
++ cosas:Monumentos
+@ wikipedia | Monumentos
+Arco del Triunfo = Arco de Triunfo de París; Notre Dame de París = Catedral de Notre Dame (París); Museo del Louvre; Palacio de Versalles; Mont Saint-Michel = Monte Saint-Michel; Puerta de Brandeburgo; Castillo de Neuschwanstein; Fontana di Trevi; Basílica de San Pedro; Torre de Londres; Puente de la Torre; London Eye; Catedral de San Basilio; Kremlin de Moscú; Santa Sofía = Santa Sofía; Petra; Muro de las Lamentaciones; Burj Khalifa; Angkor Wat; Ciudad Prohibida ~ en:Forbidden City; Monte Fuji; Torre de Tokio; Empire State = Empire State Building; Casa Blanca; Capitolio de los Estados Unidos; Letrero de Hollywood; Space Needle; Gran Cañón = Gran Cañón; Cataratas del Niágara; Chichén Itzá; Teotihuacán = Teotihuacan; Salar de Uyuni ~ en:Salar de Uyuni; Obelisco de Buenos Aires; Kilimanjaro; Uluru; Puerta de Alcalá; Palacio Real de Madrid; Puerta del Sol; Museo Guggenheim Bilbao; Park Güell; Casa Batlló; Giralda; Mezquita-catedral de Córdoba; Catedral de Santiago de Compostela; Ciudad de las Artes y las Ciencias ~ en:L'Hemisfèric; Teide; Monasterio de El Escorial; Alcázar de Segovia; Pan de Azúcar = Pan de Azúcar (Brasil)
+
+== comida | Comida | Mundo real
++ cosas:Comida
+@ wikipedia | Comida
+Kebab = Döner kebab; Perrito caliente; Patatas fritas; Espaguetis = Espagueti; Lasaña; Ramen; Burrito = Burrito (comida); Nachos; Guacamole; Hummus; Falafel; Ceviche; Empanada; Arepa; Fabada = Fabada asturiana; Cocido madrileño; Pulpo a la gallega = Pulpo a feira; Chorizo; Morcilla; Gambas al ajillo; Salmorejo; Ensaladilla rusa; Pan = Pan; Sándwich; Tarta de queso; Turrón; Roscón de Reyes; Donut = Dónut; Gofre; Crepe; Macaron; Tiramisú = Tiramisú; Flan; Galleta; Miel; Mantequilla; Manzana; Naranja = Naranja (fruta); Fresa; Uva; Limón; Cereza; Tomate; Zanahoria; Brócoli; Berenjena; Cebolla; Ajo; Maíz = Zea mays; Vino; Té; Leche; Champiñón = Agaricus bisporus; Huevo de Pascua; Algodón de azúcar

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Q4 · Qué o Quién es Qué o Quién</title>
+<link rel="icon" href="/iconos/192.png?v={{v}}">
+<meta name="theme-color" content="#101a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Rokkitt:wght@700..900&display=swap">
+<link rel="stylesheet" href="/q4/juego.css?v={{v}}">
+</head>
+<body>
+<header class="cab">
+  <a class="redondo" id="volver" href="/" aria-label="Volver al menú de {{sitio}}" title="Volver al menú"></a>
+  <a class="marca" href="/q4" title="Qué o Quién es Qué o Quién">Q4</a>
+  <span class="cab-d"><a id="quien" href="/perfil" aria-label="Tu perfil" title="Tu perfil"></a></span>
+</header>
+<main id="inicio" hidden></main>
+<main id="espera" hidden></main>
+<main id="partida" hidden>
+  <section id="final" role="status" hidden></section>
+  <section id="mesa" aria-label="Tablero">
+    <div class="barra"><b id="quedan"></b><label><input type="checkbox" id="ocultar"> Ocultar tachados</label></div>
+    <div id="tablero"></div>
+  </section>
+  <section id="duelo" aria-label="Los dos personajes"></section>
+  <section id="mando" aria-label="La jugada"><p id="estado" role="status"></p><div id="jugada"></div></section>
+  <section id="registro" aria-label="Preguntas y respuestas"></section>
+</main>
+<div id="golpe" role="status"></div>
+<p id="toast" role="status"></p>
+<script src="/comun.js?v={{v}}"></script>
+<script src="/q4/juego.js?v={{v}}"></script>
+</body>
+</html>
