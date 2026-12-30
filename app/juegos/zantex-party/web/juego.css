@@ -46,6 +46,13 @@ button.cuadro { width: 44px; padding: 0; flex: none; }
 #quien b { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #opciones { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 248px; padding: 6px; border-radius: 12px; background: var(--papel); box-shadow: var(--sombra); }
 #opciones > * { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 7px; background: none; color: var(--tinta); font: 500 16px/1.2 "Albert Sans", system-ui, sans-serif; text-align: left; text-decoration: none; } #opciones > :hover { background: var(--capa); } #opciones .ic { color: var(--suave); }
+#opciones > .vol { padding-left: 2px; gap: 2px; } #opciones > .vol:hover { background: none; }
+.vol button { width: 40px; min-height: 40px; padding: 0; background: none; } .vol button:hover { background: var(--capa); } .vol label { width: 62px; flex: none; }
+.vol input { --p: 50%; flex: 1; min-width: 0; height: 40px; margin: 0; padding: 0; appearance: none; background: none; cursor: pointer; }
+.vol input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--tinta) var(--p), var(--capa-2) var(--p)); }
+.vol input::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--tinta) var(--p), var(--capa-2) var(--p)); }
+.vol input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 0; border-radius: 50%; background: var(--tinta); }
+.vol input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--tinta); }
 
 main { flex: 1; width: 100%; max-width: 1144px; margin: 0 auto; padding: 4px 12px 20px; display: flex; flex-direction: column; gap: 16px; position: relative; }
 

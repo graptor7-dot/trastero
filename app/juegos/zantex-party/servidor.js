@@ -23,9 +23,10 @@ export default function ({ ruta, bd, emitir, conectados, usuario, Fallo }) {
      Si la prueba es de pulsadores directos, se salta `leyendo`.
      Al pulsar empieza la cuenta atrás, si el concurso la tiene: `limite` es cuándo acaba. Solo avisa; quien decide es el host.
      Mientras se juega una pista, el host puede rectificar lo que ha juzgado: `pasos` guarda cómo estaba todo antes de cada juicio.
+     Mientras nadie haya fallado, el host puede echarse atrás: la casilla queda sin gastar, o se vuelve a la prueba de antes (`previa`).
      Una pregunta en reserva se juega aparte: en `vuelta` queda guardado dónde estaba el concurso. */
   const nueva = id => ({ id, cambiada: Date.now(), presentador: null, concurso: null, prueba: 0, puntos: new Map(), hechas: new Set(), fase: 'eleccion', pista: null, turno: null, fallado: new Set(), acierto: null, historial: [],
-    lamina: 0, video: 0, visto: false, apuestas: new Map(), respuestas: new Map(), orden: [], veredictos: new Map(), destapado: false, comodin: null, golpe: null, limite: null, vuelta: null, usadas: new Set(), pasos: [], serie: 0 });
+    lamina: 0, video: 0, visto: false, apuestas: new Map(), respuestas: new Map(), orden: [], veredictos: new Map(), destapado: false, comodin: null, golpe: null, limite: null, vuelta: null, previa: null, usadas: new Set(), pasos: [], serie: 0 });
   bd.crear('CREATE TABLE IF NOT EXISTS sala (id INTEGER PRIMARY KEY, datos TEXT NOT NULL)');
   const MAPAS = ['puntos', 'apuestas', 'respuestas', 'veredictos'], CONJUNTOS = ['hechas', 'fallado', 'usadas'];
   // lo que es de la prueba en marcha, y no de toda la partida
@@ -143,7 +144,7 @@ export default function ({ ruta, bd, emitir, conectados, usuario, Fallo }) {
       final: porEscrito() && s.fase !== 'fin' ? verFinal(yo.id) : null,
       pista: x && { categoria: esTablero() ? p.categorias[Math.floor(s.pista / filas())].nombre : titulo(p), valor: ['apuesta', 'libre'].includes(modo()) ? null : valor(), texto: v.texto, imagen: v.imagen, video: v.video && { n: s.video, largo: v.video.a - v.video.de, tapado: !!v.video.tapado, ...(presento || s.visto ? v.video : {}) }, ...(['blanco', 'resuelta'].includes(s.fase) || presento ? { respuesta: x.respuesta } : {}) },
       ...(presento ? {
-        ultimo: s.historial.at(-1)?.texto || null, rectifica: s.pasos.length > 0, reserva: (k?.reserva || []).map((r, n) => ({ n, titulo: titulo(r), usada: s.usadas.has(n) })),
+        ultimo: s.historial.at(-1)?.texto || null, rectifica: s.pasos.length > 0, atras: seVuelve(), reserva: (k?.reserva || []).map((r, n) => ({ n, titulo: titulo(r), usada: s.usadas.has(n) })),
         lamina: x?.presenta ? { n: s.lamina, de: x.laminas.length, luego: x.laminas[s.lamina + 1]?.imagen ?? null } : null
       } : {})
     };
@@ -156,8 +157,20 @@ export default function ({ ruta, bd, emitir, conectados, usuario, Fallo }) {
     Object.assign(s, vivo(plano(nueva(), DE_PRUEBA))); s.pasos = [];
     s.fase = esTablero() ? 'tablero' : { pulsador: alSalir(), escrito: 'respuestas', cerca: 'respuestas', apuesta: 'apuestas', libre: 'libre' }[modo()];
   }
+  /** Si el host puede echarse atrás sin que se pierda nada ya juzgado. */
+  function seVuelve() {
+    if (s.fallado.size) return false;
+    if (s.fase === 'tablero') return !!s.previa && !s.vuelta && !s.hechas.size;
+    return esTablero() ? ['comodin', 'apostando', 'leyendo', 'abierta', 'turno'].includes(s.fase) : !!(s.vuelta || s.previa) && ['leyendo', 'abierta', 'turno', 'apuestas', 'respuestas', 'libre'].includes(s.fase);
+  }
+  /** Deja la prueba como estaba, sin contar a quien se haya ido mientras tanto. */
+  function restaurar(antes) {
+    Object.assign(s, vivo(antes), { video: 0, pasos: [] }); s.orden = s.orden.filter(id => s.puntos.has(id));
+    for (const k of ['apuestas', 'respuestas', 'veredictos']) for (const id of s[k].keys()) if (!s.puntos.has(id)) s[k].delete(id);
+  }
   /** Empieza la prueba número i, o acaba el concurso si ya no quedan. */
   function empezar(i) {
+    s.previa = null;
     if (i < s.concurso.pruebas.length) { s.prueba = i; arrancar(); } else { arrancar(); s.fase = 'fin'; }
   }
   /** Alguien deja de jugar, porque se va o porque pasa a ser el host. */
@@ -197,12 +210,12 @@ export default function ({ ruta, bd, emitir, conectados, usuario, Fallo }) {
   });
 
   enSala('POST', '/preparar', 1, ({ yo, d }) => { manda(yo); enFase('eleccion'); s.concurso = preparar(yo, d.concurso); empezar(0); return cambio(); });
-  enSala('POST', '/siguiente', 1, ({ yo }) => { manda(yo); enFase(esTablero() ? 'tablero' : 'resuelta', 'libre'); if (s.vuelta) throw new Fallo(409, 'Ahora no toca eso.'); empezar(s.prueba + 1); return cambio(); });
+  enSala('POST', '/siguiente', 1, ({ yo }) => { manda(yo); enFase(esTablero() ? 'tablero' : 'resuelta', 'libre'); if (s.vuelta) throw new Fallo(409, 'Ahora no toca eso.'); const previa = { prueba: s.prueba, ...plano(s, DE_PRUEBA) }; empezar(s.prueba + 1); s.previa = previa; return cambio(); });
   enSala('POST', '/aparte', 1, ({ yo, d }) => {
     // las que están en reserva se pueden repetir, por si se lanza una sin querer
     manda(yo); enFase('tablero', 'resuelta', 'fin'); if (s.vuelta) throw new Fallo(409, 'Termina antes la pregunta que está en marcha.');
     if (!Number.isInteger(d.n) || !s.concurso.reserva[d.n]) throw new Fallo(400, 'Esa pregunta no está en reserva.');
-    s.vuelta = { n: d.n, ...plano(s, DE_PRUEBA) }; s.usadas.add(d.n); arrancar();
+    s.vuelta = { n: d.n, repetida: s.usadas.has(d.n), ...plano(s, DE_PRUEBA) }; s.usadas.add(d.n); arrancar();
     return cambio();
   });
   enSala('POST', '/lamina', 1, ({ yo, d }) => {
@@ -263,10 +276,18 @@ export default function ({ ruta, bd, emitir, conectados, usuario, Fallo }) {
   enSala('POST', '/resolver', 1, ({ yo }) => { manda(yo); enFase('leyendo', 'abierta', 'libre'); s.fase = 'resuelta'; return cambio(); });
   enSala('POST', '/volver', 1, ({ yo }) => {
     manda(yo);
-    if (s.vuelta) { enFase('resuelta', 'libre'); const { n, ...antes } = s.vuelta; Object.assign(s, vivo(antes), { vuelta: null, pasos: [] }); return cambio(); }
+    if (s.vuelta) { enFase('resuelta', 'libre'); const { n, repetida, ...antes } = s.vuelta; s.vuelta = null; restaurar(antes); return cambio(); }
     enFase('resuelta'); if (!esTablero()) throw new Fallo(409, 'Ahora no toca eso.');
     s.hechas.add(s.pista); s.pista = s.acierto = null; s.pasos = []; s.fallado.clear(); s.fase = 'tablero'; sinVideo();
     if (terminado() && s.prueba === s.concurso.pruebas.length - 1) s.fase = 'fin';
+    return cambio();
+  });
+  // se ha entrado sin querer, o no era el momento: como si no se hubiera abierto
+  enSala('POST', '/atras', 1, ({ yo }) => {
+    manda(yo); if (!s.concurso || !seVuelve()) throw new Fallo(409, 'Ahora no se puede volver.');
+    if (s.vuelta) { const { n, repetida, ...antes } = s.vuelta; s.vuelta = null; if (!repetida) s.usadas.delete(n); restaurar(antes); }
+    else if (esTablero() && s.fase !== 'tablero') { Object.assign(s, { fase: 'tablero', pista: null, turno: null, acierto: null, comodin: null, golpe: null, limite: null, pasos: [] }); s.apuestas.clear(); sinVideo(); }
+    else { const { prueba: n, ...antes } = s.previa; s.previa = null; s.prueba = n; restaurar(antes); }
     return cambio();
   });
   // acaba antes de tiempo: se ve quién gana con los puntos que haya

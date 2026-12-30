@@ -28,9 +28,9 @@ function leerEnlace(texto) {
   return { id, de: (+t[1] || 0) * 3600 + (+t[2] || 0) * 60 + (+t[3] || 0) };
 }
 
-/** Pone un reproductor en `sitio`. Devuelve { tramo(de, a), momento(), largo(), quitar() }.
-    solo: sin controles y arrancando ya el tramo. alAcabar(): el tramo ha llegado al final. alFallar(texto): no se puede ver. */
-async function ponerVideo(sitio, { id, de = 0, a = null }, { solo = false, alListo, alAcabar, alFallar } = {}) {
+/** Pone un reproductor en `sitio`. Devuelve { tramo(de, a), momento(), largo(), volumen(n), quitar() }.
+    solo: sin controles y arrancando ya el tramo. volumen(): el que hay que ponerle al empezar. alAcabar(): el tramo ha llegado al final. alFallar(texto): no se puede ver. */
+async function ponerVideo(sitio, { id, de = 0, a = null }, { solo = false, volumen, alListo, alAcabar, alFallar } = {}) {
   const YT = await cargarYT(); if (!sitio.isConnected) return null;
   const div = document.createElement('div'); sitio.replaceChildren(div);
   let listo = false, fin = a, reloj = 0, vivo = true;
@@ -41,14 +41,14 @@ async function ponerVideo(sitio, { id, de = 0, a = null }, { solo = false, alLis
     videoId: id, width: '100%', height: '100%',
     playerVars: { controls: solo ? 0 : 1, disablekb: solo ? 1 : 0, autoplay: solo ? 1 : 0, start: de, rel: 0, fs: 0, playsinline: 1, iv_load_policy: 3, origin: location.origin },
     events: {
-      onReady() { if (!vivo) return; listo = true; if (solo) { yt.getIframe().title = 'Vídeo'; /* YouTube pone ahí el título */ yt.playVideo(); vigilar(); } alListo?.(); },
+      onReady() { if (!vivo) return; listo = true; if (volumen) yt.setVolume(volumen()); if (solo) { yt.getIframe().title = 'Vídeo'; /* YouTube pone ahí el título */ yt.playVideo(); vigilar(); } alListo?.(); },
       onStateChange(ev) { if (!vivo) return; if (solo) sitio.classList.toggle('va', ev.data === 1); if (solo) yt.getIframe().title = 'Vídeo'; if (solo && ev.data === 1) yt.unloadModule?.('captions'); /* los subtítulos pueden chivar la respuesta */ if (ev.data === 0 && solo) acaba(); },
       onError(ev) { if (vivo) alFallar?.(ev.data === 100 ? NO_ESTA : [101, 150, 153].includes(ev.data) ? SIN_PERMISO : 'YouTube no puede reproducir ese vídeo.'); }
     }
   });
   return {
     tramo(desde, hasta) { if (!listo) return; fin = hasta; yt.seekTo(desde, true); yt.playVideo(); setTimeout(() => { if (vivo) vigilar(); }, 500); },
-    suelto() { parar(); }, momento: () => listo ? Math.floor(yt.getCurrentTime()) : 0, largo: () => listo ? Math.floor(yt.getDuration()) : 0,
+    suelto() { parar(); }, volumen(n) { if (listo) yt.setVolume(n); }, momento: () => listo ? Math.floor(yt.getCurrentTime()) : 0, largo: () => listo ? Math.floor(yt.getDuration()) : 0,
     quitar() { vivo = false; parar(); try { yt.destroy(); } catch { /* aún se estaba montando */ } sitio.replaceChildren(); sitio.classList.remove('va'); }
   };
 }

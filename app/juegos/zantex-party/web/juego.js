@@ -149,7 +149,7 @@ async function llevarCine(ya) {
   // tapado como en Kofufu, con unas barras que se mueven mientras suena. La tapa deja pasar los toques: si el navegador no arranca el sonido solo, se toca y suena
   $('#cine').insertAdjacentHTML('beforeend', `<div class="tapa"><div class="barras">${'<i></i>'.repeat(17)}</div><p>Toca para que suene</p></div>`); $('#cine').hidden = false; colocarCine();
   const acaba = () => { if (cine !== este) return; quitarCine(); if (mando && e.pista?.video?.n) aSala('video', { va: false }).then(refrescar, () => {}); };
-  try { const r = await ponerVideo(caja, v, { solo: true, alAcabar: acaba, alFallar(texto) { avisar(texto, true); acaba(); } }); if (cine === este) este.video = r; else r?.quitar(); } catch (x) { avisar(x.message, true); acaba(); }
+  try { const r = await ponerVideo(caja, v, { solo: true, volumen: () => Volumen.de('videos'), alAcabar: acaba, alFallar(texto) { avisar(texto, true); acaba(); } }); if (cine === este) este.video = r; else r?.quitar(); } catch (x) { avisar(x.message, true); acaba(); }
 }
 
 /** El comodín que escondía la casilla, antes de que salga la pista. */
@@ -190,23 +190,23 @@ function mando(presento, juego) {
     const chuleta = `<small>Respuesta</small><b>${h(e.pista?.respuesta || 'Sin escribir')}</b>`;
     const sigue = e.prueba?.aparte ? boton('volver', 'Volver al concurso') : boton('siguiente', e.prueba?.sigue ? 'Siguiente' : 'Terminar');
     const reserva = e.reserva.length && !e.prueba?.aparte ? '<button type="button" class="sec" id="reserva">En reserva</button>' : '';
-    const rectificar = e.rectifica ? boton('rectificar', 'Rectificar', 'leve') : '';
+    const rectificar = e.rectifica ? boton('rectificar', 'Rectificar', 'leve') : '', atras = e.atras ? boton('atras', 'Volver', 'leve') : '';
     const l = e.lamina, pasa = l ? `<div class="cuenta">${boton('lamina', Dib.atras, 'sec', `data-n="${l.n - 1}" aria-label="Diapositiva anterior"${l.n ? '' : ' disabled'}`)}<b>${l.n + 1} / ${l.de}</b>${boton('lamina', Dib.sigue, 'sec', `data-n="${l.n + 1}" aria-label="Diapositiva siguiente"${l.n < l.de - 1 ? '' : ' disabled'}`)}</div>` : '';
     const v = e.pista?.video, video = v ? boton('video', (v.n ? 'Parar ' : 'Reproducir ') + (tapado() ? 'sonido' : 'vídeo'), 'sec', `data-va="${v.n ? 0 : 1}"`) : '';
     return {
       eleccion: () => barra('', '<a class="btn sec" href="#concursos">Crear o editar concursos</a>', `<a class="btn sec" href="#pantalla-${sala}" target="_blank" rel="noopener">Pantalla para la tele</a>`, '<button type="button" data-invitar>Invitar</button>'),
       tablero: () => barra('', e.terminado ? '' : boton('terminar', 'Terminar concurso', 'leve'), reserva, puntos, e.jugadores.length ? '' : '<button type="button" data-invitar>Invitar</button>', e.terminado ? sigue : ''),
-      apuestas: () => barra('', puntos, boton('cerrar', 'Enseñar pista')),
-      respuestas: () => barra(chuleta, pasa, video, puntos, boton('cerrar', 'Cerrar respuestas')),
+      apuestas: () => barra('', atras, puntos, boton('cerrar', 'Enseñar pista')),
+      respuestas: () => barra(chuleta, atras, pasa, video, puntos, boton('cerrar', 'Cerrar respuestas')),
       revelar: () => 'bien' in e.final.destapes.at(-1) ? barra(chuleta, rectificar, puntos, boton('destapar', e.final.quedan ? 'Siguiente' : 'Ver respuesta')) : barra(chuleta, rectificar, boton('veredicto', 'Fallo', 'mal', 'data-bien="0"'), boton('veredicto', 'Acierto', 'bien', 'data-bien="1"')),
-      libre: () => barra(e.pista?.respuesta ? chuleta : '', pasa, video, puntos, e.pista?.respuesta ? boton('resolver', 'Enseñar respuesta', 'sec') : '', sigue),
+      libre: () => barra(e.pista?.respuesta ? chuleta : '', e.prueba.aparte ? '' : atras, pasa, video, puntos, e.pista?.respuesta ? boton('resolver', 'Enseñar respuesta', 'sec') : '', sigue),
       fin: () => barra('', boton('borrar', 'Cerrar partida', 'leve'), reserva, puntos, boton('reiniciar', 'Otro concurso')),
-      leyendo: () => barra(chuleta, pasa, video, puntos, boton('resolver', 'Enseñar respuesta', 'sec'), boton('abrir', 'Abrir pulsadores')),
-      abierta: () => barra(chuleta, rectificar, pasa, video, puntos, boton('resolver', 'Nadie la sabe', 'sec')),
-      comodin: () => jugandoSolo() ? barra('<b>¿Quién apuesta?</b>', ...e.jugadores.map(j => boton('comodin', `${avatar(j.usuario)}<span>${h(j.usuario.nombre)}</span>`, 'sec persona', `data-id="${j.usuario.id}"`))) : barra('', boton('comodin', 'Enseñar pista')),
-      apostando: () => barra('', boton('comodin', 'Cambiar jugador', 'sec')),
+      leyendo: () => barra(chuleta, atras, pasa, video, puntos, boton('resolver', 'Enseñar respuesta', 'sec'), boton('abrir', 'Abrir pulsadores')),
+      abierta: () => barra(chuleta, atras, rectificar, pasa, video, puntos, boton('resolver', 'Nadie la sabe', 'sec')),
+      comodin: () => jugandoSolo() ? barra('<b>¿Quién apuesta?</b>', atras, ...e.jugadores.map(j => boton('comodin', `${avatar(j.usuario)}<span>${h(j.usuario.nombre)}</span>`, 'sec persona', `data-id="${j.usuario.id}"`))) : barra('', atras, boton('comodin', 'Enseñar pista')),
+      apostando: () => barra('', atras, boton('comodin', 'Cambiar jugador', 'sec')),
       blanco: () => barra(`<b>${COMODINES[e.comodin.tipo]}</b>`, rectificar, boton('blanco', 'A nadie', 'leve'), ...victimas()),
-      turno: () => barra(chuleta, rectificar, pasa, jugandoSolo() ? video : '', boton('juzgar', 'Fallo', 'mal', 'data-bien="0"'), boton('juzgar', 'Acierto', 'bien', 'data-bien="1"')),
+      turno: () => barra(chuleta, jugandoSolo() ? atras : '', rectificar, pasa, jugandoSolo() ? video : '', boton('juzgar', 'Fallo', 'mal', 'data-bien="0"'), boton('juzgar', 'Acierto', 'bien', 'data-bien="1"')),
       resuelta: () => barra('', rectificar, pasa, video, reserva, puntos, e.prueba.tipo === 'tablero' ? boton('volver', 'Volver al tablero') : sigue)
     }[e.fase]();
   }
@@ -246,10 +246,15 @@ document.addEventListener('submit', async ev => {
 function pintarOpciones() {
   const presento = !!e && !enTele() && e.presentador?.id === yo.id, dentro = !!e && !enTele() && (presento || jugador(yo.id)), oscuro = Tema.actual() === 'oscuro';
   const foco = $('#opciones').contains(document.activeElement) && document.activeElement.id;
-  pon($('#opciones'), `${enTele() ? '' : `${sala ? `<a href="#">${Dib.lista}Partidas</a>` : ''}<a href="#concursos">${Dib.lapiz}Mis concursos</a>`}${dentro ? `<button type="button" data-invitar>${Dib.gente}Invitar</button>` : ''}${presento ? `<a href="#pantalla-${sala}" target="_blank" rel="noopener">${Dib.tele}Pantalla para la tele</a>` : ''}${presento && e.fase === 'tablero' && !e.terminado && e.prueba.sigue ? boton('siguiente', Dib.sigue + 'Saltar a la siguiente prueba') : ''}${presento && e.concurso && e.fase !== 'fin' ? boton('reiniciar', Dib.nueva + 'Cambiar de concurso') + (e.fase === 'tablero' && !e.terminado ? '' : boton('terminar', Dib.fin + 'Terminar concurso')) : ''}
-    <button type="button" id="tema">${oscuro ? Dib.sol : Dib.luna}${oscuro ? 'Modo claro' : 'Modo oscuro'}</button><button type="button" id="sonido">${Sonido.activo() ? I.sonido : I.mudo}${Sonido.activo() ? 'Silenciar' : 'Activar sonido'}</button>
+  pon($('#opciones'), `${enTele() ? '' : `${sala ? `<a href="#">${Dib.lista}Partidas</a>` : ''}<a href="#concursos">${Dib.lapiz}Mis concursos</a>`}${dentro ? `<button type="button" data-invitar>${Dib.gente}Invitar</button>` : ''}${presento ? `<a href="#pantalla-${sala}" target="_blank" rel="noopener">${Dib.tele}Pantalla para la tele</a>` : ''}${presento && e.fase === 'tablero' && e.atras ? boton('atras', Dib.atras + 'Volver a la prueba anterior') : ''}${presento && e.fase === 'tablero' && !e.terminado && e.prueba.sigue ? boton('siguiente', Dib.sigue + 'Saltar a la siguiente prueba') : ''}${presento && e.concurso && e.fase !== 'fin' ? boton('reiniciar', Dib.nueva + 'Cambiar de concurso') + (e.fase === 'tablero' && !e.terminado ? '' : boton('terminar', Dib.fin + 'Terminar concurso')) : ''}
+    <button type="button" id="tema">${oscuro ? Dib.sol : Dib.luna}${oscuro ? 'Modo claro' : 'Modo oscuro'}</button>${[['efectos', 'Efectos'], ['videos', 'Vídeos']].map(([k, t]) => `<div class="vol"><button type="button" id="mudo-${k}" data-mudo="${k}" aria-label="Silenciar ${t.toLowerCase()}"></button><label for="vol-${k}">${t}</label><input type="range" id="vol-${k}" data-vol="${k}" min="0" max="100" step="5"></div>`).join('')}
     ${dentro ? boton('salir', Dib.salir + (presento ? 'Dejar de ser host' : 'Salir de la partida')) : ''}${presento ? boton('borrar', I.x + 'Cerrar partida') : ''}`);
-  if (foco) $('#' + foco).focus();
+  pintarVolumen(); if (foco) $('#' + foco)?.focus();
+}
+/** Aparte del resto del menú, para no volver a pintar la barra mientras se arrastra. */
+function pintarVolumen() {
+  for (const i of $$('[data-vol]')) { const v = Volumen.de(i.dataset.vol), b = i.parentElement.firstElementChild; if (+i.value !== v) i.value = v; i.style.setProperty('--p', v + '%'); pon(b, v ? I.sonido : I.mudo); b.setAttribute('aria-pressed', !v); }
+  cine?.video?.volumen(Volumen.de('videos'));
 }
 function abrirOpciones(si) { $('#opciones').hidden = !si; $('#mas').setAttribute('aria-expanded', si); if (si && para !== null) abrirPanel(null); }
 
@@ -359,6 +364,7 @@ function sonar(antes, ahora) {
   const vistos = x => (x.final?.destapes || []).filter(d => 'bien' in d), v = vistos(ahora);
   if (v.length > vistos(antes).length) { if (suena()) (ahora.prueba.modo === 'cerca' ? v.some(d => d.bien) : v.at(-1).bien) ? Sonido.gana() : Sonido.empate(); return; }
   if (antes.fase === ahora.fase && antes.turno === ahora.turno) return;
+  if (ahora.fase === 'tablero' && !ahora.terminado || ahora.fase === 'resuelta' && (antes.prueba?.n !== ahora.prueba.n || antes.prueba?.aparte !== ahora.prueba.aparte)) return; // el host ha vuelto a donde estaba
   const mio = ahora.turno === yo.id && antes.turno !== yo.id;
   if (!suena()) { if (mio) Sonido.miVoto(); else if (['abierta', 'apuestas', 'respuestas'].includes(ahora.fase) && jugador(yo.id) && navigator.vibrate) navigator.vibrate(40); return; }
   if (['leyendo', 'comodin', 'apuestas', 'libre'].includes(ahora.fase) || antes.fase === 'apostando') Sonido.emote('brillo');
@@ -392,6 +398,7 @@ async function hacer(b) {
   const a = b.dataset.a, datos = a === 'preparar' ? { concurso: +b.dataset.id } : ['elegir', 'aparte', 'lamina'].includes(a) ? { n: +b.dataset.n } : ['comodin', 'blanco'].includes(a) ? { a: +b.dataset.id || null } : a === 'video' ? { va: b.dataset.va === '1' } : a === 'juzgar' || a === 'veredicto' ? { bien: b.dataset.bien === '1' } : {};
   if (b._ocupado) return; // un doble toque no cuenta dos veces
   if (a === 'siguiente' && e.fase === 'tablero' && !e.terminado && !await confirmar('Saltar a la siguiente prueba', 'Quedan casillas sin jugar.', 'Saltar')) return;
+  if (a === 'atras' && ['apuestas', 'respuestas'].includes(e.fase) && e.jugadores.some(j => j.listo) && !await confirmar('Volver', 'Se pierde lo que ya han enviado.', 'Volver')) return;
   const faltan = a === 'cerrar' ? e.jugadores.filter(j => j.conectado && !j.listo).map(j => j.usuario.nombre) : [];
   if (faltan.length && !await confirmar(e.fase === 'apuestas' ? 'Cerrar apuestas' : 'Cerrar respuestas', `Todavía ${faltan.length > 1 ? 'faltan' : 'falta'} ${lista(faltan)}.`, 'Cerrar')) return;
   if (a === 'reiniciar' && e.fase !== 'fin' && (e.hechas || e.fase !== 'tablero' || e.prueba.n > 1) && !await confirmar('Cambiar de concurso', 'Los puntos vuelven a cero.', 'Cambiar')) return;
@@ -430,7 +437,9 @@ function pasarLamina(ev) {
   try { yo = (await leer('/yo')).yo; } catch (x) { return avisar(x.message, true); }
   if (!yo) return location.replace('/entrar?a=' + encodeURIComponent(location.pathname + location.hash));
   $('#quien').innerHTML = `${avatar(yo)}<b>${h(yo.nombre)}</b>`; $('#emotes').innerHTML = I.emote; $('#menu').innerHTML = I.menu; $('#mas').innerHTML = Dib.puntos;
-  Tema.alCambiar = pintarOpciones; pintarOpciones();
+  Tema.alCambiar = pintarOpciones; Volumen.alCambiar = pintarVolumen; pintarOpciones();
+  document.addEventListener('input', ev => { const k = ev.target.dataset.vol; if (k) Volumen.poner(k, +ev.target.value); });
+  document.addEventListener('change', ev => { if (ev.target.dataset.vol === 'efectos' && Volumen.de('efectos')) Sonido.voto(4); }); // para oír cómo queda
   document.addEventListener('fullscreenchange', pintar);
   document.addEventListener('click', ev => {
     const b = ev.target.closest('button, a');
@@ -438,7 +447,7 @@ function pasarLamina(ev) {
     if (b?.id === 'completa') return document.documentElement.requestFullscreen().catch(() => {});
     if (b?.id === 'mas') return abrirOpciones($('#opciones').hidden);
     if (b?.id === 'tema') return Tema.alternar();
-    if (b?.id === 'sonido') { Sonido.alternar(); return pintarOpciones(); }
+    if (b?.dataset.mudo) return Volumen.alternar(b.dataset.mudo);
     if (!$('#opciones').hidden && (b || !$('#opciones').contains(ev.target))) abrirOpciones(false);
     if (b?.dataset.cuanto) { $('#mia').value = b.dataset.cuanto; return; }
     if (b && 'invitar' in b.dataset) return abrirInvitar();
